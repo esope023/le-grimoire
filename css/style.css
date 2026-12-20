@@ -1,0 +1,194 @@
+/* Le Grimoire — charte validée : nuit #1A1730, parchemin #F2E3C0, or #EBC06A */
+@font-face { font-family: "Andika"; font-weight: 400; font-display: block; src: url("../fonts/andika-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Andika"; font-weight: 700; font-display: block; src: url("../fonts/andika-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-weight: 800; font-display: block; src: url("../fonts/cinzel-latin-800-normal.woff2") format("woff2"); }
+
+:root {
+  --nuit: #1A1730; --panneau: #252147; --panneau2: #2A2650; --bord: #4D4680;
+  --parchemin: #F2E3C0; --bord-or: #C9953F; --or: #EBC06A; --bouton: #E8B04A;
+  --potions: #2F7A5B; --formules: #7A3B6E; --lune: #2E5B8A; --barre: #8FB8E8;
+  --texte: #EFE5CC; --texte2: #E9DFC8; --encre: #2B1D12; --encre2: #5A3E22;
+  --juste: #4FB58A; --revoir: #8A7FC0;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--nuit); overflow: hidden; }
+body { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+
+/* La scène fait toujours 720×720 et s'adapte à l'écran. */
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 720px; height: 720px;
+  transform-origin: 0 0; overflow: hidden; background: var(--nuit);
+  font-family: "Andika", sans-serif; color: var(--texte);
+}
+.ecran { position: absolute; inset: 0; padding: 30px 32px; display: flex; flex-direction: column; gap: 20px; }
+.decor { position: absolute; inset: 0; pointer-events: none; }
+
+h1, h2, .cinzel { font-family: "Cinzel", serif; font-weight: 800; margin: 0; }
+p { margin: 0; }
+button { font-family: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+button:focus { outline: none; }
+
+/* Repère de la manette : un halo doré autour du bouton choisi */
+.manette button:focus-visible, .manette button.focus {
+  box-shadow: 0 0 0 5px var(--nuit), 0 0 0 10px var(--or) !important;
+}
+button:active { transform: scale(0.97); }
+
+/* En-tête */
+.entete { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.marque { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.marque h1 { font-size: 40px; line-height: 1; color: var(--or); letter-spacing: 0.5px; white-space: nowrap; }
+.marque p { font-size: 24px; color: var(--texte2); margin-top: 2px; }
+.pastilles { display: flex; gap: 10px; align-items: center; }
+.pastille {
+  display: flex; align-items: center; gap: 8px; background: var(--panneau2); border: 2px solid var(--bord);
+  border-radius: 999px; padding: 8px 16px 8px 12px; font-size: 24px; font-weight: 700; white-space: nowrap;
+}
+.rond {
+  width: 60px; height: 60px; flex-shrink: 0; border-radius: 999px; background: var(--panneau2);
+  border: 2px solid var(--bord); display: flex; align-items: center; justify-content: center;
+}
+
+/* Cartes parchemin */
+.parchemin {
+  background: var(--parchemin); border: 4px solid var(--bord-or); border-radius: 22px;
+  box-shadow: 0 0 0 6px var(--nuit), 0 0 0 8px #3E3768; color: var(--encre);
+}
+.grille2 { position: relative; flex-grow: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; min-height: 0; }
+.carte-matiere { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; }
+.carte-matiere .medaillon { width: 130px; height: 130px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+.carte-matiere h2 { font-size: 40px; line-height: 1.05; }
+.carte-matiere p { font-size: 24px; line-height: 1.25; color: var(--encre2); }
+.badge { margin-top: 4px; color: #F7EEDA; border-radius: 999px; padding: 6px 18px; font-size: 20px; font-weight: 700; }
+.vert { background: var(--potions); } .prune { background: var(--formules); }
+
+/* Bandeau de la maison */
+.maison {
+  position: relative; display: flex; align-items: center; gap: 16px; background: var(--panneau);
+  border: 2px solid var(--bord); border-radius: 20px; padding: 16px 18px;
+}
+.maison .infos { flex-grow: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.maison .nom { font-family: "Cinzel", serif; font-weight: 800; font-size: 24px; color: var(--or); white-space: nowrap; }
+.jauge { flex-grow: 1; height: 16px; border-radius: 999px; background: var(--nuit); border: 2px solid var(--bord); overflow: hidden; }
+.jauge > div { height: 100%; background: var(--barre); border-radius: 999px; }
+.btn-or {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 72px; padding: 0 22px;
+  background: var(--bouton); color: #2A1B0C; border-radius: 16px; font-size: 24px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+}
+.btn-contour {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; padding: 0 18px;
+  border: 3px solid var(--or); color: var(--or); border-radius: 16px; font-size: 24px; font-weight: 700;
+}
+
+/* Barre de titre des écrans secondaires */
+.barre-titre { display: flex; align-items: center; gap: 14px; position: relative; }
+.barre-titre .titres { flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.barre-titre .t1 { font-family: "Cinzel", serif; font-weight: 800; font-size: 34px; line-height: 1.05; color: var(--or); }
+.barre-titre .t2 { font-size: 22px; color: var(--texte2); }
+
+/* Menu d'une matière */
+.menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; flex-grow: 1; min-height: 0; grid-auto-rows: 1fr; }
+.choix-theme {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px;
+  padding: 12px 22px; text-align: left; position: relative;
+}
+.choix-theme .n { font-family: "Cinzel", serif; font-weight: 800; font-size: 28px; line-height: 1.1; }
+.choix-theme .d { font-size: 21px; color: var(--encre2); line-height: 1.2; }
+.choix-theme .revoir {
+  position: absolute; top: 10px; right: 12px; background: var(--formules); color: #F7EEDA;
+  font-size: 18px; font-weight: 700; padding: 3px 12px; border-radius: 999px;
+}
+.tables { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; flex-grow: 1; grid-auto-rows: 1fr; }
+.tables button { font-size: 48px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.tables .toutes { grid-column: span 5; font-size: 30px; font-family: "Cinzel", serif; font-weight: 800; }
+
+/* Question */
+.fioles { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+.fioles div { height: 22px; border-radius: 6px 6px 11px 11px; background: var(--panneau2); }
+.fioles .ok { background: var(--juste); }
+.fioles .moyen { background: #B9D98A; }
+.fioles .rev { background: var(--revoir); }
+.fioles .ici { border: 3px solid var(--or); }
+.enonce {
+  flex-grow: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 16px 28px; text-align: center; min-height: 0;
+}
+.enonce .consigne { font-size: 24px; color: var(--encre2); }
+.enonce .texte { font-weight: 700; line-height: 1.15; }
+.enonce .calcul { font-size: 96px; letter-spacing: 2px; line-height: 1.05; white-space: nowrap; }
+.enonce .phrase { font-size: 40px; line-height: 1.3; }
+.enonce .mot { font-size: 40px; }
+.trou { display: inline-block; min-width: 1.6em; border-bottom: 6px dotted var(--bord-or); color: var(--bord-or); text-align: center; padding: 0 6px; }
+.trou.rempli { color: var(--potions); border-bottom-color: var(--juste); }
+.reponses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.reponse {
+  height: 108px; background: var(--panneau2); color: #F4EAD2; border: 3px solid #5C5490; border-radius: 20px;
+  font-size: 54px; font-weight: 700; padding: 0 10px; overflow: hidden; white-space: nowrap; transition: background 0.2s, opacity 0.2s;
+}
+.reponse.m { font-size: 42px; } .reponse.s { font-size: 34px; } .reponse.xs { font-size: 28px; }
+.reponse.juste { background: var(--juste); border-color: #8FE0BB; color: #10261C; }
+.reponse.faux { opacity: 0.35; }
+.reponse.cache { visibility: hidden; }
+.bulle {
+  position: absolute; left: 18px; right: 18px; bottom: 14px; background: var(--panneau); color: var(--texte);
+  border: 2px solid var(--or); border-radius: 16px; padding: 12px 16px; font-size: 22px; line-height: 1.3; text-align: left;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.bulle svg { flex-shrink: 0; margin-top: 2px; }
+.message { font-size: 26px; font-weight: 700; color: var(--potions); }
+.message.doux { color: var(--formules); }
+.secoue { animation: secoue 0.35s; }
+@keyframes secoue { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.continuer { min-height: 108px; font-size: 30px; grid-column: span 2; }
+
+/* Fin de séance */
+.ecran-fin { align-items: center; text-align: center; gap: 18px; }
+.ecran-fin h1 { font-size: 50px; line-height: 1.05; color: var(--or); }
+.ecran-fin .score { font-size: 28px; }
+.etoiles { display: flex; align-items: flex-end; gap: 14px; position: relative; }
+.etoiles .pop { animation: pop 0.5s both; }
+@keyframes pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.gains { display: flex; gap: 12px; position: relative; }
+.gains .pastille { font-size: 22px; padding: 10px 20px 10px 12px; background: var(--panneau); }
+.recompense { position: relative; flex-grow: 1; width: 100%; display: flex; align-items: center; gap: 22px; padding: 18px 24px; text-align: left; }
+.recompense .medaillon { width: 112px; height: 112px; flex-shrink: 0; border-radius: 999px; background: var(--panneau2); display: flex; align-items: center; justify-content: center; }
+.recompense .sur { font-size: 20px; font-weight: 700; color: var(--formules); text-transform: uppercase; letter-spacing: 1.5px; }
+.recompense .titre { font-family: "Cinzel", serif; font-weight: 800; font-size: 32px; line-height: 1.1; }
+.recompense .sous { font-size: 22px; color: var(--encre2); }
+.actions { position: relative; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.actions button { min-height: 76px; font-size: 26px; }
+
+/* Trésors */
+.coffre { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; flex-grow: 1; grid-auto-rows: 1fr; min-height: 0; }
+.tresor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; text-align: center; border-radius: 18px; }
+.tresor.ouvert { background: var(--parchemin); border: 3px solid var(--bord-or); color: var(--encre); }
+.tresor.ferme { background: var(--panneau); border: 2px dashed var(--bord); color: #B5AEDB; }
+.tresor .nom { font-size: 17px; font-weight: 700; line-height: 1.15; }
+.tresor.ouvert .medaillon { width: 84px; height: 84px; border-radius: 999px; background: var(--panneau2); display: flex; align-items: center; justify-content: center; }
+
+/* Réglages et bilan */
+.liste { display: flex; flex-direction: column; gap: 12px; }
+.ligne-reglage {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px;
+  background: var(--panneau); border: 2px solid var(--bord); border-radius: 18px; padding: 0 20px; font-size: 26px; font-weight: 700; width: 100%;
+}
+.interrupteur { width: 84px; height: 44px; border-radius: 999px; background: var(--nuit); border: 2px solid var(--bord); position: relative; flex-shrink: 0; }
+.interrupteur::after { content: ""; position: absolute; top: 4px; left: 4px; width: 32px; height: 32px; border-radius: 999px; background: #6B649E; transition: left 0.2s; }
+.interrupteur.on { background: var(--potions); border-color: var(--juste); }
+.interrupteur.on::after { left: 42px; background: var(--parchemin); }
+.petit { font-size: 20px; color: var(--texte2); line-height: 1.3; }
+.bilan { background: var(--panneau); border: 2px solid var(--bord); border-radius: 18px; padding: 14px 18px; font-size: 21px; line-height: 1.35; overflow: auto; flex-grow: 1; min-height: 0; }
+.bilan table { width: 100%; border-collapse: collapse; }
+.bilan td, .bilan th { padding: 4px 6px; text-align: left; }
+.bilan th { color: var(--or); font-weight: 700; }
+.bilan td.n { text-align: right; white-space: nowrap; }
+
+/* Fenêtre de confirmation */
+.voile { position: absolute; inset: 0; background: rgba(10, 8, 24, 0.82); display: flex; align-items: center; justify-content: center; padding: 40px; z-index: 5; }
+.voile .boite { width: 100%; padding: 30px; display: flex; flex-direction: column; gap: 24px; text-align: center; }
+.voile .boite p { font-size: 30px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .etoiles .pop, .secoue { animation: none; }
+}

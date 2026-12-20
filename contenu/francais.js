@@ -1,0 +1,207 @@
+/*
+  Le Grimoire — contenu de français (CE2)
+  ---------------------------------------
+  Ce fichier ne contient que des listes : on peut y ajouter des phrases ou des mots
+  sans toucher au reste de l'app. « ___ » marque le trou à compléter.
+*/
+window.GRIMOIRE_FRANCAIS = {
+
+  /* Homophones : chaque groupe a ses deux mots, une astuce, et des phrases [phrase, bonne réponse]. */
+  homophones: {
+    "a / à": {
+      mots: ["a", "à"],
+      astuce: "Remplace par « avait ». Si ça marche, écris « a » sans accent. Sinon, c'est « à ».",
+      phrases: [
+        ["Léa ___ un chat noir.", "a"],
+        ["Il va ___ l'école.", "à"],
+        ["Mon frère ___ huit ans.", "a"],
+        ["Nous allons ___ la piscine.", "à"],
+        ["Le sorcier ___ perdu sa baguette.", "a"],
+        ["Elle pense ___ son anniversaire.", "à"],
+        ["Tom ___ mangé une pomme.", "a"],
+        ["Je joue ___ cache-cache.", "à"],
+        ["La chouette ___ des plumes grises.", "a"],
+        ["C'est un gâteau ___ la fraise.", "à"],
+        ["Papa ___ oublié ses clés.", "a"],
+        ["Il habite ___ côté du château.", "à"]
+      ]
+    },
+    "et / est": {
+      mots: ["et", "est"],
+      astuce: "Remplace par « était ». Si ça marche, écris « est ». Si tu peux dire « et puis », écris « et ».",
+      phrases: [
+        ["Le ciel ___ bleu.", "est"],
+        ["J'ai un chien ___ un chat.", "et"],
+        ["Ma sœur ___ malade.", "est"],
+        ["Il mange du pain ___ du fromage.", "et"],
+        ["La potion ___ prête.", "est"],
+        ["Le chaudron ___ très lourd.", "est"],
+        ["Paul ___ Zoé jouent au ballon.", "et"],
+        ["Elle ___ dans le jardin.", "est"],
+        ["Je prends ma plume ___ mon cahier.", "et"],
+        ["Ce livre ___ magique.", "est"],
+        ["Il fait froid ___ il neige.", "et"]
+      ]
+    },
+    "son / sont": {
+      mots: ["son", "sont"],
+      astuce: "Remplace par « étaient ». Si ça marche, écris « sont ». Si tu peux dire « mon », écris « son ».",
+      phrases: [
+        ["Les enfants ___ dans la cour.", "sont"],
+        ["Il range ___ cartable.", "son"],
+        ["Mes amis ___ gentils.", "sont"],
+        ["Léo promène ___ chien.", "son"],
+        ["Les étoiles ___ brillantes.", "sont"],
+        ["Elle a perdu ___ écharpe.", "son"],
+        ["Les bonbons ___ dans la boîte.", "sont"],
+        ["Le chat lèche ___ museau.", "son"],
+        ["Ils ___ partis en vacances.", "sont"],
+        ["La sorcière cherche ___ grimoire.", "son"]
+      ]
+    },
+    "on / ont": {
+      mots: ["on", "ont"],
+      astuce: "Remplace par « avaient ». Si ça marche, écris « ont ». Si tu peux dire « il », écris « on ».",
+      phrases: [
+        ["Mes parents ___ une voiture rouge.", "ont"],
+        ["___ va au parc cet après-midi.", "on"],
+        ["Les élèves ___ fini leur travail.", "ont"],
+        ["Le soir, ___ regarde les étoiles.", "on"],
+        ["Ils ___ trouvé un trésor.", "ont"],
+        ["À l'école, ___ apprend à lire.", "on"],
+        ["Les chats ___ des moustaches.", "ont"],
+        ["Demain, ___ fera une potion.", "on"],
+        ["Mes cousins ___ un grand jardin.", "ont"],
+        ["Les hiboux ___ de grands yeux.", "ont"]
+      ]
+    },
+    "ou / où": {
+      mots: ["ou", "où"],
+      astuce: "Si tu peux dire « ou bien », écris « ou ». Si on parle d'un endroit, écris « où ».",
+      phrases: [
+        ["Tu veux du jus ___ de l'eau ?", "ou"],
+        ["___ est mon cartable ?", "où"],
+        ["Je ne sais pas ___ il habite.", "où"],
+        ["Rouge ___ bleu, quelle couleur préfères-tu ?", "ou"],
+        ["La ville ___ j'habite est petite.", "où"],
+        ["Tu viens à pied ___ à vélo ?", "ou"],
+        ["___ vas-tu ce soir ?", "où"],
+        ["Prends une plume ___ un crayon.", "ou"],
+        ["Voici la tour ___ dort la chouette.", "où"],
+        ["Lundi ___ mardi, je viendrai.", "ou"]
+      ]
+    }
+  },
+
+  /* Mots invariables : [mot, phrase avec ___, [trois fausses orthographes]] */
+  invariables: [
+    ["toujours", "Je me brosse ___ les dents le soir.", ["toujour", "toujoure", "toujourt"]],
+    ["beaucoup", "Il y a ___ d'étoiles ce soir.", ["beaucou", "beaucoups", "bocoup"]],
+    ["maintenant", "Range ta chambre ___ !", ["maintenan", "maintenent", "mintenant"]],
+    ["aujourd'hui", "Il fait beau ___.", ["aujourdhui", "aujourd'hu", "aujourd'huit"]],
+    ["demain", "Nous irons au marché ___.", ["demin", "deumain", "demains"]],
+    ["hier", "J'ai lu un livre ___ soir.", ["hièr", "yer", "hiere"]],
+    ["souvent", "Le chat dort ___ sur le lit.", ["souvant", "souven", "souvents"]],
+    ["parfois", "Il pleut ___ en été.", ["parfoi", "parfoit", "parfoix"]],
+    ["jamais", "Je ne mange ___ de piment.", ["jamai", "jamè", "jamait"]],
+    ["avec", "Je joue ___ mon frère.", ["avek", "avecque", "avèc"]],
+    ["dans", "La potion est ___ le chaudron.", ["dan", "dents", "dant"]],
+    ["pendant", "Il a dormi ___ le film.", ["pendan", "pandant", "pendent"]],
+    ["ensuite", "Lave tes mains, ___ viens manger.", ["ansuite", "ensuit", "enssuite"]],
+    ["après", "On ira au parc ___ le goûter.", ["aprés", "apprès", "aprè"]],
+    ["avant", "Lave-toi les mains ___ de manger.", ["avent", "avan", "avantt"]],
+    ["déjà", "Tu as ___ fini ?", ["deja", "déjat", "dèja"]],
+    ["encore", "Je veux ___ du gâteau.", ["encor", "ancore", "encorre"]],
+    ["très", "Cette potion est ___ chaude.", ["trés", "trè", "trait"]],
+    ["trop", "Ce sac est ___ lourd.", ["tro", "trot", "trops"]],
+    ["bientôt", "Les vacances arrivent ___.", ["bientot", "biento", "bientôs"]],
+    ["longtemps", "Il a attendu ___.", ["longtemp", "lontemps", "longtant"]],
+    ["quand", "Je souris ___ il fait beau.", ["quant", "kand", "quan"]],
+    ["comme", "Il court ___ le vent.", ["come", "comm", "côme"]],
+    ["alors", "Il pleuvait, ___ nous sommes restés.", ["alor", "allors", "alord"]],
+    ["parce que", "Je mets un pull ___ j'ai froid.", ["par ce que", "parsque", "parce-que"]],
+    ["pourquoi", "Dis-moi ___ tu pleures.", ["pourquoit", "pour quoi", "pourkoi"]],
+    ["mais", "Je voulais sortir, ___ il pleuvait.", ["mès", "mai", "mait"]],
+    ["chez", "Je vais ___ ma grand-mère.", ["ché", "chet", "chèz"]],
+    ["sans", "Il est parti ___ son manteau.", ["san", "sens", "sant"]],
+    ["sous", "Le chat dort ___ la table.", ["sou", "sout", "soue"]],
+    ["vers", "Le hibou vole ___ la tour.", ["ver", "vert", "vair"]],
+    ["devant", "Il attend ___ la porte.", ["devan", "devent", "deuvant"]],
+    ["derrière", "Le balai est ___ la porte.", ["derière", "derrièr", "dérrière"]],
+    ["ici", "Viens ___ !", ["issi", "icci", "isi"]],
+    ["loin", "La forêt est ___ du château.", ["loins", "louin", "loint"]],
+    ["près", "J'habite ___ de l'école.", ["prés", "prè", "prait"]],
+    ["aussi", "Moi ___, j'aime les étoiles.", ["ausi", "osi", "aussit"]],
+    ["peut-être", "Il neigera ___ demain.", ["peut être", "peutêtre", "peut-etre"]],
+    ["enfin", "Le voilà ___ !", ["anfin", "enfain", "enfint"]],
+    ["ensemble", "Nous jouons ___.", ["ansemble", "ensembles", "ensamble"]],
+    ["vite", "Le lapin court ___.", ["vitte", "vit", "vites"]],
+    ["rien", "Je n'entends ___.", ["riens", "rient", "rein"]],
+    ["d'abord", "Il faut ___ lire la consigne.", ["dabord", "d'abbord", "d'abors"]],
+    ["soudain", "Il marchait quand, ___, il tomba.", ["soudin", "soudains", "soudun"]],
+    ["dehors", "Les enfants jouent ___.", ["dehor", "deors", "dehorts"]],
+    ["moins", "J'ai ___ de billes que toi.", ["moin", "mouins", "moinx"]],
+    ["plus", "Elle est ___ grande que moi.", ["plu", "plut", "pluce"]],
+    ["tard", "Il est ___, va dormir.", ["tar", "tare", "tart"]],
+    ["tôt", "Je me lève ___.", ["tot", "tô", "taux"]],
+    ["puis", "Il mange, ___ il dort.", ["pui", "puit", "puie"]],
+    ["autour", "Les étoiles tournent ___ de la lune.", ["otour", "autoure", "autours"]],
+    ["contre", "Le balai est ___ le mur.", ["conte", "kontre", "contres"]],
+    ["depuis", "J'attends ___ ce matin.", ["depui", "depuit", "deupuis"]],
+    ["combien", "Tu as ___ de billes ?", ["conbien", "combiens", "combein"]]
+  ],
+
+  /*
+    Verbes pour la conjugaison (présent et imparfait).
+    groupe 1 et 2 : conjugués automatiquement. « irr » : formes écrites à la main
+    dans l'ordre je, tu, il/elle/on, nous, vous, ils/elles.
+  */
+  verbes: [
+    { inf: "chanter", g: 1, suite: "une chanson" },
+    { inf: "jouer", g: 1, suite: "au ballon" },
+    { inf: "parler", g: 1, suite: "aux hiboux" },
+    { inf: "regarder", g: 1, suite: "les étoiles" },
+    { inf: "danser", g: 1, suite: "dans la grande salle" },
+    { inf: "aimer", g: 1, suite: "les potions" },
+    { inf: "marcher", g: 1, suite: "dans la forêt" },
+    { inf: "écouter", g: 1, suite: "le professeur" },
+    { inf: "chercher", g: 1, suite: "la clé" },
+    { inf: "voler", g: 1, suite: "sur un balai" },
+    { inf: "manger", g: 1, suite: "une pomme" },
+    { inf: "nager", g: 1, suite: "dans le lac" },
+    { inf: "finir", g: 2, suite: "la potion" },
+    { inf: "choisir", g: 2, suite: "un livre" },
+    { inf: "grandir", g: 2, suite: "vite" },
+    { inf: "réussir", g: 2, suite: "le sortilège" },
+    { inf: "être", suite: "à l'école",
+      pres: ["suis", "es", "est", "sommes", "êtes", "sont"],
+      imp: ["étais", "étais", "était", "étions", "étiez", "étaient"] },
+    { inf: "avoir", suite: "un chat",
+      pres: ["ai", "as", "a", "avons", "avez", "ont"],
+      imp: ["avais", "avais", "avait", "avions", "aviez", "avaient"] },
+    { inf: "aller", suite: "à la bibliothèque",
+      pres: ["vais", "vas", "va", "allons", "allez", "vont"],
+      imp: ["allais", "allais", "allait", "allions", "alliez", "allaient"] },
+    { inf: "faire", suite: "une potion",
+      pres: ["fais", "fais", "fait", "faisons", "faites", "font"],
+      imp: ["faisais", "faisais", "faisait", "faisions", "faisiez", "faisaient"] },
+    { inf: "dire", suite: "bonjour",
+      pres: ["dis", "dis", "dit", "disons", "dites", "disent"],
+      imp: ["disais", "disais", "disait", "disions", "disiez", "disaient"] },
+    { inf: "venir", suite: "au château",
+      pres: ["viens", "viens", "vient", "venons", "venez", "viennent"],
+      imp: ["venais", "venais", "venait", "venions", "veniez", "venaient"] },
+    { inf: "pouvoir", suite: "lire",
+      pres: ["peux", "peux", "peut", "pouvons", "pouvez", "peuvent"],
+      imp: ["pouvais", "pouvais", "pouvait", "pouvions", "pouviez", "pouvaient"] },
+    { inf: "voir", suite: "la lune",
+      pres: ["vois", "vois", "voit", "voyons", "voyez", "voient"],
+      imp: ["voyais", "voyais", "voyait", "voyions", "voyiez", "voyaient"] },
+    { inf: "vouloir", suite: "un gâteau",
+      pres: ["veux", "veux", "veut", "voulons", "voulez", "veulent"],
+      imp: ["voulais", "voulais", "voulait", "voulions", "vouliez", "voulaient"] },
+    { inf: "prendre", suite: "le train",
+      pres: ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
+      imp: ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"] }
+  ]
+};
