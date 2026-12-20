@@ -192,3 +192,42 @@ button:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) {
   .etoiles .pop, .secoue { animation: none; }
 }
+
+/* ------------------------- Écran titre animé ------------------------- */
+.ecran-titre { padding: 0; }
+.t-plein { position: absolute; inset: 0; width: 720px; height: 720px; display: block; }
+.t-plein:active { transform: none; }
+.manette .t-plein:focus-visible, .manette .t-plein.focus { box-shadow: none !important; }
+.t-scene { position: absolute; inset: 0; }
+.t-scene * { transform-box: fill-box; }
+.t-etoile { opacity: 0.9; animation: t-apparait 0.8s both, t-scintille 2.6s ease-in-out infinite; }
+.t-lune { animation: t-lune 1s 0.2s both; }
+.t-chateau { animation: t-monte 0.9s 0.3s both cubic-bezier(.2,.8,.3,1); }
+.t-fenetre { animation: t-allume 0.5s both; filter: drop-shadow(0 0 6px #F4A73B); }
+.t-couverture { transform-origin: center; animation: t-couverture 0.4s 1.6s both; }
+.t-page-g { transform-origin: right center; animation: t-ouvre 0.7s 1.7s both cubic-bezier(.3,1.4,.5,1); }
+.t-page-d { transform-origin: left center; animation: t-ouvre 0.7s 1.7s both cubic-bezier(.3,1.4,.5,1); }
+.t-halo { opacity: 0.10; transform-origin: center; animation: t-halo 0.8s 2.0s both, t-respire 3s 2.8s ease-in-out infinite; }
+.t-etincelle { opacity: 0; animation: t-etincelle 2.4s ease-out infinite; }
+.t-titre { transform-origin: center; animation: t-titre 0.8s 2.0s both cubic-bezier(.2,.8,.3,1); }
+.t-titre text:first-child { filter: drop-shadow(0 0 10px rgba(235, 192, 106, 0.45)); }
+.t-invite {
+  position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-family: "Andika", sans-serif;
+  font-size: 28px; font-weight: 700; color: var(--texte); animation: t-apparait 0.6s 2.8s both, t-pulse 1.8s 3.4s ease-in-out infinite;
+}
+@keyframes t-apparait { from { opacity: 0; } }
+@keyframes t-scintille { 50% { opacity: 0.35; } }
+@keyframes t-lune { from { opacity: 0; transform: translate(-20px, 16px); } }
+@keyframes t-monte { from { opacity: 0; transform: translateY(60px); } }
+@keyframes t-allume { from { opacity: 0; } 60% { opacity: 1; fill: #FFF1C4; } }
+@keyframes t-couverture { to { opacity: 0; transform: scaleX(0.2); } }
+@keyframes t-ouvre { from { transform: scaleX(0); } }
+@keyframes t-halo { from { opacity: 0; transform: scale(0.3); } }
+@keyframes t-respire { 50% { opacity: 0.18; transform: scale(1.08); } }
+@keyframes t-etincelle { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-110px) scale(1.2); } }
+@keyframes t-titre { from { opacity: 0; transform: translateY(14px) scale(0.92); } }
+@keyframes t-pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  .ecran-titre * { animation: none !important; }
+  .t-couverture { opacity: 0; }
+}

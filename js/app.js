@@ -44,6 +44,12 @@
       ${extra}
     </div>`;
 
+  /* ------------------------------ Écran titre ------------------------------ */
+  function titre() {
+    afficher("titre", window.Titre.html());
+    retourVers = null;
+  }
+
   /* -------------------------------- Accueil -------------------------------- */
   function accueil() {
     if (rechargerAuRetour) { location.reload(); return; }
@@ -408,6 +414,7 @@
   let retourVers = null;
 
   const ACTIONS = {
+    commencer: () => { S.tresor(); accueil(); },
     menu: (arg) => { menu(arg); retourVers = accueil; },
     seance: (arg, el) => demarrerSeance(arg, el.dataset.table ? Number(el.dataset.table) : null),
     tables: () => tables(),
@@ -433,7 +440,7 @@
   function retour() {
     const v = stage.querySelector(".voile");
     if (v) { ACTIONS["fermer-voile"](); return; }
-    if (ecranCourant === "accueil") return;
+    if (ecranCourant === "accueil" || ecranCourant === "titre") return;
     if (retourVers) retourVers(); else accueil();
   }
 
@@ -548,6 +555,6 @@
   }
 
   // Les polices chargées, on affiche l'accueil.
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(accueil, accueil);
-  window.GrimoireApp = { accueil, demarrerSeance, preparerSeance };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(titre, titre);
+  window.GrimoireApp = { titre, accueil, demarrerSeance, preparerSeance };
 })();
