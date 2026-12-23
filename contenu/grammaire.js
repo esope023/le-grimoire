@@ -205,7 +205,7 @@ window.GRIMOIRE_GRAMMAIRE = {
     ["Veux-tu jouer avec moi", "?"], ["Je ne sais pas nager", "."],
     ["Combien de fioles reste-t-il", "?"], ["Il neige depuis ce matin", "."]
   ],
-  /* Textes sans points ni majuscules : une phrase par ligne, il faut retrouver le début de chacune. */
+  /* Textes sans majuscules : une phrase par ligne, sans son point (l'app l'ajoute) ; il faut retrouver le début de chacune. */
   textes: [
     ["c'est le premier jour des vacances", "les valises sont dans la voiture"],
     ["nous nous installons à l'arrière", "nous sommes très contents"],

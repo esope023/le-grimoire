@@ -36,6 +36,8 @@
   try {
     etat = Object.assign(defaut(), JSON.parse(localStorage.getItem(CLE) || "{}"));
     etat.reglages = Object.assign(defaut().reglages, etat.reglages);
+    // Anciennes questions de majuscules, affichées sans les points : on ne les repropose plus.
+    etat.erreurs = etat.erreurs.filter((e) => !e.q.id.startsWith("ponct:texte:"));
   } catch (e) {
     etat = defaut();
   }
