@@ -656,9 +656,9 @@
     }
     const phrases = pick(GR().textes);
     const mots = [], bons = [];
-    phrases.forEach((p) => { bons.push(mots.length); mots.push(...p.split(" ")); });
-    return { id: `ponct:texte:${phrases[0]}`, theme: "ponct", type: "toucher", consigne: `Touche les ${bons.length} mots qui prennent une majuscule`,
-      mots, bons, indice: `Il y a ${bons.length} phrases. Lis à voix haute : où fais-tu une pause ?`,
+    phrases.forEach((p) => { bons.push(mots.length); mots.push(...(p + ".").split(" ")); });
+    return { id: `ponct:majuscules:${phrases[0]}`, theme: "ponct", type: "toucher", consigne: `Touche les ${bons.length} mots qui prennent une majuscule`,
+      mots, bons, indice: "Une phrase commence par une majuscule. Cherche les points : une nouvelle phrase commence juste après.",
       explication: phrases.map((p) => majuscule(p) + ".").join(" ") };
   }
 
