@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const D = window.Dessins, P = window.Progression, S = window.Sons, Q = window.Questions;
+  const D = window.Dessins, P = window.Progression, S = window.Sons, Q = window.Questions, F = window.Figures;
   const stage = document.getElementById("stage");
   const NB_QUESTIONS = 10;
 
@@ -74,7 +74,7 @@
         <button class="parchemin carte-matiere" data-action="menu" data-arg="potions" data-defaut>
           <div class="medaillon vert">${D.potion()}</div>
           <h2>Potions</h2>
-          <p>Additions, soustractions, tables</p>
+          <p>Calcul, nombres, problèmes</p>
           <span class="badge vert">${duesP ? `${duesP} à revoir` : "10 questions"}</span>
         </button>
         <button class="parchemin carte-matiere" data-action="menu" data-arg="formules">
@@ -102,10 +102,41 @@
     potions: {
       titre: "Potions", sous: "Choisis ta potion",
       items: [
+        { theme: "calcul-mix", n: "Calcul mental", d: "Dans ta tête !", action: "menu", vers: "calcul" },
+        { theme: "operations-mix", n: "Opérations", d: "Plus, moins, tables", action: "menu", vers: "operations" },
+        { theme: "nombres-mix", n: "Nombres", d: "Comparer, fractions…", action: "menu", vers: "nombres" },
+        { theme: "prob", d: "Lis bien l'histoire" },
+        { theme: "potions-mix", n: "Grand mélange", d: "Un peu de tout" }
+      ]
+    },
+    calcul: {
+      titre: "Calcul mental", sous: "Choisis ta potion", parent: "potions",
+      items: [
+        { theme: "comp", d: "53 + ? = 60" },
+        { theme: "tete", d: "7 + 5, 13 − 6…" },
+        { theme: "dbl", d: "16 + 16…" },
+        { theme: "dix", d: "12 × 10, 3 × 40…" },
+        { theme: "calcul-mix", n: "Mélange", d: "Tout le calcul mental" }
+      ]
+    },
+    operations: {
+      titre: "Opérations", sous: "Choisis ta potion", parent: "potions",
+      items: [
         { theme: "add", d: "Mélange les ingrédients" },
         { theme: "sub", d: "Vide les fioles" },
         { theme: "mul", d: "Choisis une table", action: "tables" },
-        { theme: "potions-mix", n: "Grand mélange", d: "Un peu de tout" }
+        { theme: "pos", d: "Chiffre par chiffre" },
+        { theme: "operations-mix", n: "Mélange", d: "Toutes les opérations" }
+      ]
+    },
+    nombres: {
+      titre: "Nombres", sous: "Choisis ta potion", parent: "potions",
+      items: [
+        { theme: "num", d: "Centaines, dizaines…" },
+        { theme: "cmp", d: "Plus petit, plus grand" },
+        { theme: "suite", d: "Trouve le nombre caché" },
+        { theme: "frac", d: "Un demi, un tiers…" },
+        { theme: "nombres-mix", n: "Mélange", d: "Tous les nombres" }
       ]
     },
     formules: {
@@ -125,6 +156,7 @@
         { theme: "jum", d: "mer, mère, maire…" },
         { theme: "inv", d: "Toujours, beaucoup…" },
         { theme: "sss", d: "Une tasse, une chaise…" },
+        { theme: "ponct", d: "Où commence la phrase ?" },
         { theme: "orthographe-mix", n: "Mélange", d: "Toute l'orthographe" }
       ]
     },
@@ -134,6 +166,8 @@
         { theme: "nature", d: "Nom, verbe, déterminant…" },
         { theme: "adj", d: "Touche les bons mots" },
         { theme: "genre", d: "Masculin, féminin, pluriel" },
+        { theme: "verbe", d: "Et son infinitif" },
+        { theme: "pron", d: "Il, elle, nous, vous…" },
         { theme: "grammaire-mix", n: "Mélange", d: "Toute la grammaire" }
       ]
     },
@@ -142,17 +176,22 @@
       items: [
         { theme: "pres", d: "Aujourd'hui, je chante" },
         { theme: "imp", d: "Autrefois, je chantais" },
-        { theme: "conjugaison-mix", n: "Mélange", d: "Présent et imparfait" }
+        { theme: "eaa", d: "Je suis, j'ai, je vais" },
+        { theme: "term", d: "Tu chantes, ils chantent" },
+        { theme: "conjugaison-mix", n: "Mélange", d: "Toute la conjugaison" }
       ]
     }
   };
   const MELANGES = {
-    "potions-mix": ["add", "sub", "mul"],
-    "orthographe-mix": ["homo", "jum", "inv", "sss"],
-    "grammaire-mix": ["nature", "adj", "genre"],
-    "conjugaison-mix": ["pres", "imp"]
+    "calcul-mix": ["comp", "tete", "dbl", "dix"],
+    "operations-mix": ["add", "sub", "mul", "pos"],
+    "nombres-mix": ["num", "cmp", "suite", "frac"],
+    "orthographe-mix": ["homo", "jum", "inv", "sss", "ponct"],
+    "grammaire-mix": ["nature", "adj", "genre", "verbe", "pron"],
+    "conjugaison-mix": ["pres", "imp", "eaa", "term"]
   };
   const themesDe = (theme) => {
+    if (theme === "potions-mix") return [...MELANGES["calcul-mix"], ...MELANGES["operations-mix"], ...MELANGES["nombres-mix"], "prob"];
     if (theme === "formules-mix") {
       return [...MELANGES["orthographe-mix"], ...MELANGES["grammaire-mix"], ...MELANGES["conjugaison-mix"]]
         .concat(aDesMotsSemaine() ? ["sem"] : []);
@@ -187,7 +226,7 @@
         ${[2, 3, 4, 5, 6, 7, 8, 9, 10].map((t, i) => `<button class="parchemin" data-action="seance" data-arg="mul" data-table="${t}" ${i === 0 ? "data-defaut" : ""}>${t}</button>`).join("")}
         <button class="parchemin" data-action="seance" data-arg="mul" style="grid-column: span 1; font-size: 26px; font-family: 'Cinzel', serif; font-weight: 800">Toutes</button>
       </div>`);
-    retourVers = () => menu("potions");
+    retourVers = () => menu("operations");
   }
 
   /* -------------------------------- Séance -------------------------------- */
@@ -215,13 +254,10 @@
 
   function titreSeance() {
     const th = seance.theme;
-    const matiere = th === "potions-mix" || (Q.THEMES[th] && Q.THEMES[th].matiere === "potions") ? "Potions" : "Formules";
+    const matiere = Q.THEMES[themesDe(th)[0]].matiere === "potions" ? "Potions" : "Formules";
     let sous;
     if (th === "mul" && seance.table) sous = `La table de ${seance.table}`;
-    else if (th === "orthographe-mix") sous = "Orthographe";
-    else if (th === "grammaire-mix") sous = "Grammaire";
-    else if (th === "conjugaison-mix") sous = "Conjugaison";
-    else if (th.endsWith("-mix")) sous = "Grand mélange";
+    else if (th.endsWith("-mix")) sous = (MENUS[th.slice(0, -4)] && MENUS[th.slice(0, -4)].parent) ? MENUS[th.slice(0, -4)].titre : "Grand mélange";
     else sous = th === "sem" ? window.GRIMOIRE_SEMAINE.titre : Q.THEMES[th].court;
     return { matiere, sous };
   }
@@ -232,11 +268,25 @@
   }
 
   const lettre = "A-Za-zÀ-ÖØ-öø-ÿŒœ";
+
+  // Affiche « 1/4 » comme en classe, et les cases « fig:… » en dessin.
+  function rendu(m) {
+    if (m.startsWith("fig:")) return F.fraction(m.slice(4));
+    const f = /^(\d+)\/(\d+)$/.exec(m);
+    return f ? `<span class="frac" aria-label="${m}"><span>${f[1]}</span><span>${f[2]}</span></span>` : esc(m);
+  }
+
   function texteEnonce(q, rempli) {
+    if (q.type === "posee") return F.posee(q, rempli ? 3 : seance.colonne);
+    if (q.type === "tableau") return F.tableau(q, rempli);
+    if (q.type === "jetons") return F.jetons(q);
+    if (q.type === "blocs") return F.blocs(q);
+    if (q.type === "droite") return F.droite(q, rempli);
+    if (q.type === "figure") return F.fraction(q.figure.slice(4), true);
     if (q.type === "toucher") {
       return q.mots.map((m, k) => {
         const cible = q.cible && m.replace(/[.,!?;:]/g, "") === q.cible;
-        return `<button class="mot-choix ${cible ? "cible" : ""}" data-action="toucher" data-arg="${k}" ${k === 0 ? "data-defaut" : ""}>${esc(m)}</button>`;
+        return `<button class="mot-choix ${cible ? "cible" : ""}" data-action="toucher" data-arg="${k}" ${k === 0 ? "data-defaut" : ""}>${rendu(m)}</button>`;
       }).join("");
     }
     if (q.cible) {
@@ -249,7 +299,7 @@
 
   function question() {
     const q = seance.questions[seance.i];
-    seance.essais = 0; seance.indice = false; seance.verrou = false;
+    seance.essais = 0; seance.indice = false; seance.verrou = false; seance.colonne = 0;
     const { matiere, sous } = titreSeance();
     const fioles = seance.questions.map((_, k) => {
       const r = seance.resultats[k];
@@ -257,7 +307,9 @@
       return `<div class="${c}"></div>`;
     }).join("");
     const toucher = q.type === "toucher";
-    const taille = toucher ? "" : classeTaille(q.choix);
+    const posee = q.type === "posee";
+    const taille = toucher || posee ? "" : classeTaille(q.choix);
+    const colonnes = posee ? "cinq" : toucher || taille ? "" : q.choix.length === 3 ? "trois" : ["probleme", "tableau", "droite", "figure", "jetons", "blocs"].includes(q.type) ? "quatre" : "";
     afficher("question", `
       <div class="barre-titre">
         <button class="rond" data-action="quitter" aria-label="Retour au château">${D.retour()}</button>
@@ -266,14 +318,14 @@
         <button class="btn-contour" data-action="indice" style="font-size:22px">${D.indice()}Indice</button>
       </div>
       <div class="fioles" role="img" aria-label="Avancement">${fioles}</div>
-      <div class="parchemin enonce ${toucher ? "a-toucher" : ""}">
+      <div class="parchemin enonce ${toucher ? "a-toucher" : posee ? "a-poser" : ""}">
         <span class="consigne">${q.revision ? "On revoit celle-ci ! · " : ""}${esc(q.consigne)}</span>
-        <span class="texte ${q.type} ${q.grille ? "grille" : ""}" id="texte">${texteEnonce(q, false)}</span>
+        <span class="texte ${q.type} ${q.grille ? "grille" : ""} ${q.theme === "frac" ? "trio" : ""} ${q.grille && q.theme === "frac" && q.mots.length > 4 ? "six" : ""}" id="texte">${texteEnonce(q, false)}</span>
         <span class="message" id="message">&nbsp;</span>
         <div id="bulle"></div>
       </div>
-      <div class="reponses" id="reponses">
-        ${toucher ? "" : q.choix.map((c, k) => `<button class="reponse ${taille}" data-action="repondre" data-arg="${esc(c)}" ${k === 0 ? "data-defaut" : ""}>${esc(c)}</button>`).join("")}
+      <div class="reponses ${colonnes}" id="reponses">
+        ${toucher ? "" : posee ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((c, k) => `<button class="reponse touche" data-action="chiffre" data-arg="${c}" ${k === 0 ? "data-defaut" : ""}>${c}</button>`).join("") : q.choix.map((c, k) => `<button class="reponse ${taille}" data-action="repondre" data-arg="${esc(c)}" ${k === 0 ? "data-defaut" : ""}>${rendu(c)}</button>`).join("")}
       </div>`);
     retourVers = demanderQuitter;
     ajusterTexte();
@@ -324,9 +376,44 @@
     montrerExplication(q);
   }
 
+  // Opération posée : on tape le résultat chiffre par chiffre, en partant des unités.
+  function chiffre(btn, n) {
+    if (!seance || seance.verrou || btn.classList.contains("faux")) return;
+    const q = seance.questions[seance.i];
+    const msg = document.getElementById("message"), texte = document.getElementById("texte");
+    const touches = Array.from(stage.querySelectorAll(".touche"));
+    if (n === F.chiffres(q.bonne)[seance.colonne]) {
+      seance.colonne++;
+      texte.innerHTML = texteEnonce(q, false);
+      touches.forEach((t) => t.classList.remove("faux", "secoue"));
+      document.getElementById("bulle").innerHTML = ""; seance.indice = false;
+      msg.className = "message";
+      if (seance.colonne < 3) { S.clic(); msg.textContent = seance.colonne === 1 ? "Oui ! Les dizaines, maintenant." : "Oui ! Et les centaines."; return; }
+      seance.verrou = true;
+      msg.textContent = seance.essais === 0 ? Q.pick(BRAVO) : "Oui, c'est ça !";
+      S.juste();
+      seance.resultats[seance.i] = { q: nettoyer(q), premier: seance.essais === 0, trouve: true };
+      setTimeout(suivante, 1300);
+      return;
+    }
+    seance.essais++;
+    btn.classList.add("faux", "secoue");
+    S.encore();
+    msg.className = "message doux";
+    if (seance.essais === 1) { msg.textContent = "Presque ! Essaie encore."; return; }
+    seance.verrou = true;
+    seance.resultats[seance.i] = { q: nettoyer(q), premier: false, trouve: false };
+    texte.innerHTML = texteEnonce(q, true);
+    msg.textContent = "Ce n'est pas grave !";
+    montrerExplication(q);
+  }
+
+  const schema = (q) => (q.schema ? `<br>${F.schema(q.schema)}` : "");
+
   function montrerExplication(q) {
     stage.querySelector(".enonce").classList.add("revele");
-    document.getElementById("bulle").innerHTML = `<div class="bulle">${D.indice()}<span>${esc(q.explication)}<br>Elle reviendra dans quelques jours.</span></div>`;
+    document.getElementById("bulle").innerHTML = `<div class="bulle">${D.indice()}<span>${esc(q.explication)}${schema(q)}<br>Elle reviendra dans quelques jours.</span></div>`;
+    document.getElementById("reponses").className = "reponses";
     document.getElementById("reponses").innerHTML = `<button class="btn-or continuer" data-action="suivante" data-defaut>Continuer</button>`;
     ajusterTexte();
     setTimeout(() => { seance && (seance.verrou = false); focaliser(".continuer"); }, 50);
@@ -338,8 +425,10 @@
     const q = seance.questions[seance.i];
     const msg = document.getElementById("message");
     const mots = Array.from(stage.querySelectorAll(".mot-choix"));
-    if (q.bons.includes(k)) {
+    const trouves = q.bons.filter((b) => mots[b].classList.contains("juste")).length;
+    if (q.ordre ? q.bons[trouves] === k : q.bons.includes(k)) {
       btn.classList.add("juste");
+      if (q.ordre) btn.insertAdjacentHTML("beforeend", `<span class="rang">${trouves + 1}</span>`);
       const reste = q.bons.filter((b) => !mots[b].classList.contains("juste")).length;
       msg.className = "message";
       if (reste) { S.clic(); msg.textContent = `Oui ! Encore ${reste}.`; return; }
@@ -351,7 +440,8 @@
       return;
     }
     seance.essais++;
-    btn.classList.add("faux", "secoue");
+    btn.classList.add(q.ordre ? "a-refaire" : "faux", "secoue");
+    if (q.ordre) setTimeout(() => btn.classList.remove("a-refaire", "secoue"), 600);
     S.encore();
     msg.className = "message doux";
     if (seance.essais === 1) { msg.textContent = "Presque ! Essaie encore."; return; }
@@ -369,7 +459,8 @@
     if (!seance || seance.verrou || seance.indice) return;
     seance.indice = true;
     const q = seance.questions[seance.i];
-    document.getElementById("bulle").innerHTML = `<div class="bulle">${D.indice()}<span>${esc(q.indice)}</span></div>`;
+    document.getElementById("bulle").innerHTML = `<div class="bulle">${D.indice()}<span>${esc(q.type === "posee" ? F.aidePosee(q, seance.colonne) : q.indice)}${schema(q)}</span></div>`;
+    if (q.type === "posee") { ajusterTexte(); focaliser(".touche:not(.faux)"); return; }
     // On retire aussi une mauvaise réponse quand il y en a au moins trois.
     const mauvais = boutons().filter((b) => b.classList.contains("reponse") && b.dataset.arg !== q.bonne);
     if (mauvais.length >= 2) {
@@ -505,6 +596,7 @@
     tables: () => tables(),
     repondre: (arg, el) => repondre(el, arg),
     toucher: (arg, el) => toucher(el, Number(arg)),
+    chiffre: (arg, el) => chiffre(el, Number(arg)),
     indice: () => indice(),
     suivante: () => suivante(),
     quitter: () => demanderQuitter(),
@@ -534,7 +626,7 @@
     if (!el || el.disabled) return;
     const action = el.dataset.action;
     if (!action || !ACTIONS[action]) return;
-    if (action !== "repondre" && action !== "toucher") S.clic();
+    if (action !== "repondre" && action !== "toucher" && action !== "chiffre") S.clic();
     ACTIONS[action](el.dataset.arg, el);
   }
 

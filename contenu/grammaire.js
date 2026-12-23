@@ -168,6 +168,54 @@ window.GRIMOIRE_GRAMMAIRE = {
     ["Le chat noir dort sur une grande chaise.", { noir: "chat", grande: "chaise" }]
   ],
 
+  /* Verbe, sujet, infinitif : [groupes de la phrase, rang du sujet, rang du verbe (0 = premier), infinitif, pièges] */
+  verbeSujet: [
+    [["Ma camarade de classe", "aime", "les livres."], 0, 1, "aimer", ["aimé", "aimez", "aimait"]],
+    [["L'été,", "les plages de sable", "attirent", "les vacanciers."], 1, 2, "attirer", ["attiré", "attirez", "attire"]],
+    [["Devant la fenêtre,", "le chat", "observe", "les oiseaux."], 1, 2, "observer", ["observé", "observez", "observait"]],
+    [["Rosalie", "parlait", "souvent", "à sa poupée."], 0, 1, "parler", ["parlé", "parlez", "parle"]],
+    [["Chaque jour,", "les enfants", "mangent", "à la cantine."], 1, 2, "manger", ["mangé", "mangez", "mange"]],
+    [["Le matin,", "le marchand", "ouvre", "son magasin."], 1, 2, "ouvrir", ["ouvrer", "ouvert", "ouvrez"]],
+    [["Ma sœur et moi", "aimons", "les châteaux de sable."], 0, 1, "aimer", ["aimez", "aimé", "aime"]],
+    [["Le soir,", "la chouette", "vole", "au-dessus du lac."], 1, 2, "voler", ["volé", "volez", "volait"]],
+    [["Dans la tour,", "les élèves", "finissent", "leur potion."], 1, 2, "finir", ["finisser", "fini", "finit"]],
+    [["Le vieux sorcier", "prend", "son balai."], 0, 1, "prendre", ["prener", "pris", "prendra"]],
+    [["Demain,", "nous", "irons", "à la piscine."], 1, 2, "aller", ["irer", "allez", "allé"]],
+    [["Tes amis", "font", "un gâteau."], 0, 1, "faire", ["fonter", "faites", "fait"]]
+  ],
+
+  /* Pronoms : [sujet, suite de la phrase, pronom qui remplace le sujet] */
+  pronoms: [
+    ["Le boulanger", "allume le four.", "il"], ["Les arbres", "perdent leurs feuilles.", "ils"],
+    ["La maîtresse", "range les cahiers.", "elle"], ["Léa et moi", "rentrons ensemble.", "nous"],
+    ["Alice et sa sœur", "chantent bien.", "elles"], ["Léo et Pierre", "grimpent à l'arbre.", "ils"],
+    ["Ma robe jaune", "est tachée.", "elle"], ["Paul et toi", "aimez lire des livres.", "vous"],
+    ["Les sorcières", "préparent une potion.", "elles"], ["Le hibou", "dort le jour.", "il"],
+    ["Mon frère et moi", "jouons aux cartes.", "nous"], ["Zoé et Tom", "partent en voyage.", "ils"],
+    ["Ta cousine et toi", "arrivez demain.", "vous"], ["Les fleurs", "poussent au soleil.", "elles"],
+    ["La lune", "brille ce soir.", "elle"], ["Les chats", "dorment sur le lit.", "ils"]
+  ],
+
+  /* Ponctuation : [phrase, point qui convient] */
+  points: [
+    ["Est-ce que le voyage va durer longtemps", "?"], ["C'est le premier jour des vacances", "."],
+    ["Les valises sont dans la voiture", "."], ["Où as-tu rangé ta baguette", "?"],
+    ["Quel âge as-tu", "?"], ["Nous nous installons à l'arrière", "."],
+    ["Pourquoi le chat miaule-t-il", "?"], ["La chouette dort dans la tour", "."],
+    ["Veux-tu jouer avec moi", "?"], ["Je ne sais pas nager", "."],
+    ["Combien de fioles reste-t-il", "?"], ["Il neige depuis ce matin", "."]
+  ],
+  /* Textes sans points ni majuscules : une phrase par ligne, il faut retrouver le début de chacune. */
+  textes: [
+    ["c'est le premier jour des vacances", "les valises sont dans la voiture"],
+    ["nous nous installons à l'arrière", "nous sommes très contents"],
+    ["la nuit tombe", "les chouettes sortent du château"],
+    ["il pleut très fort", "je prends mon parapluie"],
+    ["le chaudron bout", "la potion est prête", "elle sent bon"],
+    ["mon chat a faim", "il miaule devant la porte"],
+    ["la cloche sonne", "les élèves rentrent en classe"]
+  ],
+
   /* Genre et nombre : [groupe nominal, MS / FS / MP / FP, preuve au singulier avec un ou une] */
   groupes: [
     ["l'arbre", "MS", "un arbre"], ["ma trousse", "FS", "une trousse"], ["le chat", "MS", "un chat"],
