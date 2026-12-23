@@ -135,6 +135,7 @@
       titre: "Nombres", sous: "Choisis ta potion", parent: "potions",
       items: [
         { theme: "num", d: "Centaines, dizaines…" },
+        { theme: "cub", d: "Où y en a-t-il le plus ?" },
         { theme: "cmp", d: "Plus petit, plus grand" },
         { theme: "suite", d: "Trouve le nombre caché" },
         { theme: "frac", d: "Un demi, un tiers…" },
@@ -146,7 +147,7 @@
       items: [
         { theme: "orthographe-mix", n: "Orthographe", d: "Bien écrire les mots", action: "menu", vers: "orthographe" },
         { theme: "grammaire-mix", n: "Grammaire", d: "Noms, verbes, adjectifs…", action: "menu", vers: "grammaire" },
-        { theme: "conjugaison-mix", n: "Conjugaison", d: "Présent, imparfait", action: "menu", vers: "conjugaison" },
+        { theme: "conjugaison-mix", n: "Conjugaison", d: "Présent, passé", action: "menu", vers: "conjugaison" },
         { theme: "sem", d: "La leçon de la semaine", siMots: true },
         { theme: "formules-mix", n: "Grand mélange", d: "10 questions variées" }
       ]
@@ -170,6 +171,7 @@
         { theme: "genre", d: "Masculin, féminin, pluriel" },
         { theme: "verbe", d: "Et son infinitif" },
         { theme: "pron", d: "Il, elle, nous, vous…" },
+        { theme: "quest", d: "Où, quand, est-ce que…" },
         { theme: "grammaire-mix", n: "Mélange", d: "Toute la grammaire" }
       ]
     },
@@ -178,6 +180,8 @@
       items: [
         { theme: "pres", d: "Aujourd'hui, je chante" },
         { theme: "imp", d: "Autrefois, je chantais" },
+        { theme: "pc", d: "Hier, j'ai chanté" },
+        { theme: "pci", d: "Composé ou imparfait ?" },
         { theme: "eaa", d: "Je suis, j'ai, je vais" },
         { theme: "term", d: "Tu chantes, ils chantent" },
         { theme: "conjugaison-mix", n: "Mélange", d: "Toute la conjugaison" }
@@ -187,10 +191,10 @@
   const MELANGES = {
     "calcul-mix": ["comp", "tete", "dbl", "dix"],
     "operations-mix": ["add", "sub", "mul", "pos"],
-    "nombres-mix": ["num", "cmp", "suite", "frac"],
+    "nombres-mix": ["num", "cub", "cmp", "suite", "frac"],
     "orthographe-mix": ["homo", "jum", "inv", "sss", "ponct"],
-    "grammaire-mix": ["nature", "adj", "genre", "verbe", "pron"],
-    "conjugaison-mix": ["pres", "imp", "eaa", "term"]
+    "grammaire-mix": ["nature", "adj", "genre", "verbe", "pron", "quest"],
+    "conjugaison-mix": ["pres", "imp", "pc", "pci", "eaa", "term"]
   };
   const themesDe = (theme) => {
     if (theme === "potions-mix") return [...MELANGES["calcul-mix"], ...MELANGES["operations-mix"], ...MELANGES["nombres-mix"], "prob"];
@@ -273,6 +277,7 @@
 
   // Affiche « 1/4 » comme en classe, et les cases « fig:… » en dessin.
   function rendu(m) {
+    if (m.startsWith("boite:")) return F.boite(m.slice(6));
     if (m.startsWith("fig:")) return F.fraction(m.slice(4));
     const f = /^(\d+)\/(\d+)$/.exec(m);
     return f ? `<span class="frac" aria-label="${m}"><span>${f[1]}</span><span>${f[2]}</span></span>` : esc(m);
@@ -284,7 +289,7 @@
     if (q.type === "jetons") return F.jetons(q);
     if (q.type === "blocs") return F.blocs(q);
     if (q.type === "droite") return F.droite(q, rempli);
-    if (q.type === "figure") return F.fraction(q.figure.slice(4), true);
+    if (q.type === "figure") return q.figure.startsWith("boite:") ? `<span class="boite">${F.boite(q.figure.slice(6))}</span>` : F.fraction(q.figure.slice(4), true);
     if (q.type === "toucher") {
       return q.mots.map((m, k) => {
         const cible = q.cible && m.replace(/[.,!?;:]/g, "") === q.cible;
@@ -322,7 +327,7 @@
       <div class="fioles" style="--n:${seance.questions.length}" role="img" aria-label="Avancement">${fioles}</div>
       <div class="parchemin enonce ${toucher ? "a-toucher" : posee ? "a-poser" : ""}">
         <span class="consigne">${q.revision ? "On revoit celle-ci ! · " : ""}${esc(q.consigne)}</span>
-        <span class="texte ${q.type} ${q.grille ? "grille" : ""} ${q.theme === "frac" ? "trio" : ""} ${q.grille && q.theme === "frac" && q.mots.length > 4 ? "six" : ""}" id="texte">${texteEnonce(q, false)}</span>
+        <span class="texte ${q.type} ${q.grille ? "grille" : ""} ${q.theme === "frac" ? "trio" : ""} ${q.theme === "cub" ? "cubes" : ""} ${q.grille && q.theme === "frac" && q.mots.length > 4 ? "six" : ""}" id="texte">${texteEnonce(q, false)}</span>
         <span class="message" id="message">&nbsp;</span>
         <div id="bulle"></div>
       </div>
@@ -388,7 +393,7 @@
       seance.colonne++;
       texte.innerHTML = texteEnonce(q, false);
       touches.forEach((t) => t.classList.remove("faux", "secoue"));
-      document.getElementById("bulle").innerHTML = ""; seance.indice = false;
+      document.getElementById("bulle").innerHTML = ""; seance.indice = false; document.querySelector(".enonce").classList.remove("avec-indice");
       msg.className = "message";
       if (seance.colonne < 3) { S.clic(); msg.textContent = seance.colonne === 1 ? "Oui ! Les dizaines, maintenant." : "Oui ! Et les centaines."; return; }
       seance.verrou = true;
@@ -461,6 +466,7 @@
     if (!seance || seance.verrou || seance.indice) return;
     seance.indice = true;
     const q = seance.questions[seance.i];
+    document.querySelector(".enonce").classList.add("avec-indice");
     document.getElementById("bulle").innerHTML = `<div class="bulle">${D.indice()}<span>${esc(q.type === "posee" ? F.aidePosee(q, seance.colonne) : q.indice)}${schema(q)}</span></div>`;
     if (q.type === "posee") { ajusterTexte(); focaliser(".touche:not(.faux)"); return; }
     // On retire aussi une mauvaise réponse quand il y en a au moins trois.
