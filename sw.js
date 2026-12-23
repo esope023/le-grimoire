@@ -7,8 +7,8 @@ const CACHE = "grimoire";
 const FICHIERS = [
   "./", "index.html", "manifest.webmanifest",
   "css/style.css",
-  "js/questions.js", "js/progression.js", "js/sons.js", "js/dessins.js", "js/titre.js", "js/app.js",
-  "contenu/francais.js", "contenu/semaine.js",
+  "js/questions.js", "js/progression.js", "js/sons.js", "js/dessins.js", "js/figures.js", "js/titre.js", "js/app.js",
+  "contenu/francais.js", "contenu/grammaire.js", "contenu/maths.js", "contenu/semaine.js",
   "fonts/andika-latin-400-normal.woff2", "fonts/andika-latin-700-normal.woff2", "fonts/cinzel-latin-800-normal.woff2",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"
 ];

@@ -151,6 +151,33 @@ window.GRIMOIRE_FRANCAIS = {
     ["combien", "Tu as ___ de billes ?", ["conbien", "combiens", "combein"]]
   ],
 
+  /* Être, avoir, aller au présent : [phrase, bonne réponse, infinitif] */
+  etreAvoirAller: [
+    ["Tu ___ très gentille.", "es", "être"], ["Je ___ en CE2.", "suis", "être"], ["Nous ___ dans la cour.", "sommes", "être"],
+    ["Vous ___ encore en retard !", "êtes", "être"], ["Elle ___ partie tôt ce matin.", "est", "être"],
+    ["Elles ___ en vacances.", "sont", "être"], ["Les oiseaux ___ dans l'arbre.", "sont", "être"], ["Le château ___ immense.", "est", "être"],
+    ["Tu ___ un joli sac.", "as", "avoir"], ["Nous ___ des cartes de jeu.", "avons", "avoir"], ["Ils ___ neuf ans.", "ont", "avoir"],
+    ["Vous ___ de la chance.", "avez", "avoir"], ["J'___ envie d'un bonbon.", "ai", "avoir"], ["Elle ___ des lunettes.", "a", "avoir"],
+    ["Elles ___ une belle maison.", "ont", "avoir"],
+    ["Tu ___ à l'école.", "vas", "aller"], ["Nous ___ au parc.", "allons", "aller"], ["Je ___ lui demander un conseil.", "vais", "aller"],
+    ["Ils ___ manger à la cantine.", "vont", "aller"], ["Vous ___ me manquer.", "allez", "aller"], ["Elle ___ fêter son anniversaire.", "va", "aller"]
+  ],
+
+  /* Terminaisons au présent : [phrase, terminaison]. L'app en fabrique d'autres avec les verbes en -er. */
+  terminaisons: [
+    ["Tu chant___ dans la cour.", "es"], ["Tu fin___ ton travail.", "is"], ["Tu veu___ jouer dehors.", "x"],
+    ["Nous jou___ au ballon.", "ons"], ["Nous termin___ notre exercice.", "ons"], ["Nous somm___ contents.", "es"],
+    ["Nous regard___ la télévision.", "ons"], ["Vous chant___ très bien.", "ez"], ["Vous regard___ un livre.", "ez"],
+    ["Vous ê___ en retard.", "tes"], ["Vous fai___ un dessin.", "tes"], ["Ils jou___ dans le jardin.", "ent"],
+    ["Elles regard___ les oiseaux.", "ent"], ["Ils s___ très heureux.", "ont"]
+  ],
+
+  /* Sujets autres que les pronoms : [sujet, pronom qui le remplace] */
+  sujets: [
+    ["Alice", "elle"], ["mon frère", "il"], ["la sorcière", "elle"], ["le hibou", "il"],
+    ["mes amis", "ils"], ["les élèves", "ils"], ["mes sœurs", "elles"], ["Tom et Zoé", "ils"]
+  ],
+
   /*
     Verbes pour la conjugaison (présent et imparfait).
     groupe 1 et 2 : conjugués automatiquement. « irr » : formes écrites à la main
@@ -202,6 +229,18 @@ window.GRIMOIRE_FRANCAIS = {
       imp: ["voulais", "voulais", "voulait", "voulions", "vouliez", "voulaient"] },
     { inf: "prendre", suite: "le train",
       pres: ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
-      imp: ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"] }
+      imp: ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"] },
+    { inf: "partir", suite: "en voyage",
+      pres: ["pars", "pars", "part", "partons", "partez", "partent"],
+      imp: ["partais", "partais", "partait", "partions", "partiez", "partaient"] },
+    { inf: "sortir", suite: "du château",
+      pres: ["sors", "sors", "sort", "sortons", "sortez", "sortent"],
+      imp: ["sortais", "sortais", "sortait", "sortions", "sortiez", "sortaient"] },
+    { inf: "boire", suite: "un jus de citrouille",
+      pres: ["bois", "bois", "boit", "buvons", "buvez", "boivent"],
+      imp: ["buvais", "buvais", "buvait", "buvions", "buviez", "buvaient"] },
+    { inf: "lire", suite: "un grimoire",
+      pres: ["lis", "lis", "lit", "lisons", "lisez", "lisent"],
+      imp: ["lisais", "lisais", "lisait", "lisions", "lisiez", "lisaient"] }
   ]
 };

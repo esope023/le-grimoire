@@ -130,8 +130,75 @@ button:active { transform: scale(0.97); }
 .reponse.juste { background: var(--juste); border-color: #8FE0BB; color: #10261C; }
 .reponse.faux { opacity: 0.35; }
 .reponse.cache { visibility: hidden; }
+.reponse.deux-lignes { white-space: normal; line-height: 1.1; }
+.cible { color: var(--formules); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+
+.reponses.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reponses.quatre { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.reponses.cinq { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.reponses.cinq .reponse { height: 80px; font-size: 44px; }
+.enonce .probleme { font-size: 32px; line-height: 1.3; font-weight: 400; }
+.enonce .droite { font-size: 40px; }
+.enonce .texte svg { max-width: 100%; }
+.frac { display: inline-flex; flex-direction: column; line-height: 1; vertical-align: middle; font-size: 0.78em; }
+.frac span:first-child { border-bottom: 4px solid currentColor; padding: 0 6px 3px; }
+.frac span:last-child { padding-top: 3px; }
+
+/* Centaines, dizaines, unités */
+.enonce .tableau { font-size: 46px; }
+.cdu { display: grid; grid-template-columns: repeat(3, 170px); border: 3px solid var(--bord-or); border-radius: 12px; overflow: hidden; background: #FBF3DD; }
+.cdu span { font-size: 24px; font-weight: 400; background: #EAD4A0; padding: 3px 0; }
+.cdu b { padding: 2px 0; line-height: 1.2; }
+.cdu > :not(:nth-child(3n)) { border-right: 3px solid var(--bord-or); }
+.cdu-total { display: block; margin-top: 6px; }
+
+/* Étiquettes et matériel */
+.enonce .jetons { font-size: 30px; }
+.jetons .jetons, .jetons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.jetons b { border: 3px solid var(--encre); border-radius: 10px; padding: 0 10px; line-height: 1.35; background: #F6DFA8; }
+.jetons .j1000 { background: #D9A8CC; } .jetons .j100 { background: #A9D3BC; } .jetons .j10 { background: #A9C6E8; }
+.enonce .blocs, .enonce .figure { font-size: 40px; }
+
+/* Opération posée */
+.a-poser { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 24px; row-gap: 8px; padding: 14px 24px; justify-items: center; align-content: center; }
+.a-poser .consigne { grid-column: 1 / -1; }
+.a-poser .texte { grid-row: 2 / 4; }
+.a-poser #bulle { align-self: start; }
+.enonce .posee { font-size: 52px; line-height: 1.1; }
+.op-posee { display: grid; grid-template-columns: repeat(4, 1.35em); justify-content: center; }
+.op-posee > * { position: relative; font-weight: 700; font-style: normal; }
+.op-posee small { font-size: 0.45em; line-height: 1.1; min-height: 1.1em; color: var(--formules); }
+.op-posee sup, .op-posee sub { position: absolute; font-size: 0.42em; line-height: 1; color: var(--formules); }
+.op-posee sup { left: 0.1em; top: 0.4em; }
+.op-posee sub { right: -0.2em; bottom: 0.3em; }
+.op-posee .trait { grid-column: span 4; height: 5px; border-radius: 3px; background: var(--encre); margin: 2px 0 4px; }
+.op-posee .ici { color: var(--bord-or); border-bottom: 5px dotted var(--bord-or); }
+.op-posee .fait { color: var(--potions); }
+
+/* Questions où l'on touche les mots */
+.mot-choix svg { display: block; margin: 0 auto; max-height: 72px; }
+.enonce .toucher.grille.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.enonce .toucher.trio .mot-choix { padding: 6px 8px; }
+.trio .mot-choix svg { max-width: 100%; }
+.reponses.quatre .reponse { font-size: 46px; padding: 0 4px; line-height: 1; }
+.mot-choix { position: relative; }
+.mot-choix.a-refaire { opacity: 0.5; }
+.rang { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 24px; width: 38px; height: 38px; line-height: 38px; border-radius: 999px; background: var(--potions); color: #F7EEDA; }
+.enonce .toucher { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; width: 100%; font-size: 32px; }
+.enonce .toucher.grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.mot-choix {
+  min-height: 64px; min-width: 56px; padding: 4px 14px; font-size: inherit; font-weight: 700; background: #FBF3DD;
+  border: 3px solid var(--bord-or); border-radius: 14px; transition: background 0.2s, opacity 0.2s;
+}
+.grille .mot-choix { min-height: 80px; }
+.mot-choix.cible { border-color: var(--formules); }
+.mot-choix.juste { background: var(--juste); border-color: var(--potions); color: #10261C; }
+.mot-choix.faux { opacity: 0.4; }
+.revele .grille .mot-choix { min-height: 54px; font-size: 28px; }
+.revele .toucher.grille { gap: 8px 14px; }
+#bulle { width: 100%; }
 .bulle {
-  position: absolute; left: 18px; right: 18px; bottom: 14px; background: var(--panneau); color: var(--texte);
+  background: var(--panneau); color: var(--texte);
   border: 2px solid var(--or); border-radius: 16px; padding: 12px 16px; font-size: 22px; line-height: 1.3; text-align: left;
   display: flex; gap: 10px; align-items: flex-start;
 }
@@ -231,3 +298,10 @@ button:active { transform: scale(0.97); }
   .ecran-titre * { animation: none !important; }
   .t-couverture { opacity: 0; }
 }
+
+/* Quand l'explication s'affiche, les mots se resserrent pour lui laisser la place. */
+.revele .toucher { gap: 6px 8px; }
+.revele .mot-choix { min-height: 46px; padding: 2px 10px; }
+.revele .trio .mot-choix { min-height: 56px; }
+.revele .trio .frac { font-size: 20px; }
+.revele .trio .frac span:first-child { border-bottom-width: 3px; }
