@@ -4,7 +4,9 @@
 
   const D = window.Dessins, P = window.Progression, S = window.Sons, Q = window.Questions, F = window.Figures;
   const stage = document.getElementById("stage");
-  const NB_QUESTIONS = 10;
+  // Séries courtes, pour donner envie d'en faire plusieurs ; seuls les deux grands mélanges sont plus longs.
+  const NB_SERIE = 5, NB_GRAND_MELANGE = 10;
+  const nbQuestions = (theme) => (theme === "potions-mix" || theme === "formules-mix" ? NB_GRAND_MELANGE : NB_SERIE);
 
   // Prépare un texte pour l'écran ; les espaces de « », ? ! : ; ne passent jamais à la ligne.
   const esc = (s) => String(s).replace(/« /g, "«\u00a0").replace(/ ([»?!:;])/g, "\u00a0$1").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -75,13 +77,13 @@
           <div class="medaillon vert">${D.potion()}</div>
           <h2>Potions</h2>
           <p>Calcul, nombres, problèmes</p>
-          <span class="badge vert">${duesP ? `${duesP} à revoir` : "10 questions"}</span>
+          <span class="badge vert">${duesP ? `${duesP} à revoir` : "Séries de 5"}</span>
         </button>
         <button class="parchemin carte-matiere" data-action="menu" data-arg="formules">
           <div class="medaillon prune">${D.formule()}</div>
           <h2>Formules</h2>
           <p>Orthographe, grammaire, conjugaison</p>
-          <span class="badge prune">${duesF ? `${duesF} à revoir` : "10 questions"}</span>
+          <span class="badge prune">${duesF ? `${duesF} à revoir` : "Séries de 5"}</span>
         </button>
       </div>
       <div class="maison">
@@ -106,7 +108,7 @@
         { theme: "operations-mix", n: "Opérations", d: "Plus, moins, tables", action: "menu", vers: "operations" },
         { theme: "nombres-mix", n: "Nombres", d: "Comparer, fractions…", action: "menu", vers: "nombres" },
         { theme: "prob", d: "Lis bien l'histoire" },
-        { theme: "potions-mix", n: "Grand mélange", d: "Un peu de tout" }
+        { theme: "potions-mix", n: "Grand mélange", d: "10 questions variées" }
       ]
     },
     calcul: {
@@ -146,7 +148,7 @@
         { theme: "grammaire-mix", n: "Grammaire", d: "Noms, verbes, adjectifs…", action: "menu", vers: "grammaire" },
         { theme: "conjugaison-mix", n: "Conjugaison", d: "Présent, imparfait", action: "menu", vers: "conjugaison" },
         { theme: "sem", d: "La leçon de la semaine", siMots: true },
-        { theme: "formules-mix", n: "Grand mélange", d: "Un peu de tout" }
+        { theme: "formules-mix", n: "Grand mélange", d: "10 questions variées" }
       ]
     },
     orthographe: {
@@ -231,13 +233,13 @@
 
   /* -------------------------------- Séance -------------------------------- */
   function preparerSeance(theme, table) {
-    const themes = themesDe(theme);
+    const themes = themesDe(theme), nb = nbQuestions(theme);
     let dues = P.erreursDues(themes);
     if (table) dues = dues.filter((e) => e.q.table === table);
-    const questions = Q.shuffle(dues).slice(0, 3).map((e) => Object.assign({}, e.q, e.q.choix ? { choix: Q.shuffle(e.q.choix) } : {}, { revision: true }));
+    const questions = Q.shuffle(dues).slice(0, nb > 5 ? 3 : 2).map((e) => Object.assign({}, e.q, e.q.choix ? { choix: Q.shuffle(e.q.choix) } : {}, { revision: true }));
     const ids = new Set(questions.map((q) => q.id));
     let essais = 0;
-    while (questions.length < NB_QUESTIONS && essais < 300) {
+    while (questions.length < nb && essais < 300) {
       essais++;
       const th = Q.pick(themes);
       const q = Q.THEMES[th].fab({ niveau: P.etat.niveaux[th] || 1, table });
@@ -317,7 +319,7 @@
           <span class="t2">${esc(sous)} · question ${seance.i + 1} sur ${seance.questions.length}</span></div>
         <button class="btn-contour" data-action="indice" style="font-size:22px">${D.indice()}Indice</button>
       </div>
-      <div class="fioles" role="img" aria-label="Avancement">${fioles}</div>
+      <div class="fioles" style="--n:${seance.questions.length}" role="img" aria-label="Avancement">${fioles}</div>
       <div class="parchemin enonce ${toucher ? "a-toucher" : posee ? "a-poser" : ""}">
         <span class="consigne">${q.revision ? "On revoit celle-ci ! · " : ""}${esc(q.consigne)}</span>
         <span class="texte ${q.type} ${q.grille ? "grille" : ""} ${q.theme === "frac" ? "trio" : ""} ${q.grille && q.theme === "frac" && q.mots.length > 4 ? "six" : ""}" id="texte">${texteEnonce(q, false)}</span>
@@ -493,7 +495,7 @@
     const b = P.finSeance(theme, seance.resultats);
     const potions = titreSeance().matiere === "Potions";
     const mot = potions ? "Potion" : "Formule";
-    const titre = b.bonnes >= 9 ? `${mot} parfaite !` : b.bonnes >= 6 ? `${mot} réussie !` : "Bel effort !";
+    const titre = b.etoiles === 3 ? `${mot} parfaite !` : b.etoiles === 2 ? `${mot} réussie !` : "Bel effort !";
     const tailles = [92, 118, 92];
     const etoiles = [0, 1, 2].map((k) => k < b.etoiles
       ? `<span class="pop" style="animation-delay:${0.2 + k * 0.35}s">${D.etoile(tailles[k])}</span>`

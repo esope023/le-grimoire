@@ -104,7 +104,7 @@ button:active { transform: scale(0.97); }
 .tables .toutes { grid-column: span 5; font-size: 30px; font-family: "Cinzel", serif; font-weight: 800; }
 
 /* Question */
-.fioles { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+.fioles { display: grid; grid-template-columns: repeat(var(--n, 10), minmax(0, 1fr)); gap: 8px; }
 .fioles div { height: 22px; border-radius: 6px 6px 11px 11px; background: var(--panneau2); }
 .fioles .ok { background: var(--juste); }
 .fioles .moyen { background: #B9D98A; }
