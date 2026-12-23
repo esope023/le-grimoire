@@ -130,8 +130,25 @@ button:active { transform: scale(0.97); }
 .reponse.juste { background: var(--juste); border-color: #8FE0BB; color: #10261C; }
 .reponse.faux { opacity: 0.35; }
 .reponse.cache { visibility: hidden; }
+.reponse.deux-lignes { white-space: normal; line-height: 1.1; }
+.cible { color: var(--formules); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+
+/* Questions où l'on touche les mots */
+.enonce .toucher { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; width: 100%; font-size: 32px; }
+.enonce .toucher.grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.mot-choix {
+  min-height: 64px; min-width: 56px; padding: 4px 14px; font-size: inherit; font-weight: 700; background: #FBF3DD;
+  border: 3px solid var(--bord-or); border-radius: 14px; transition: background 0.2s, opacity 0.2s;
+}
+.grille .mot-choix { min-height: 80px; }
+.mot-choix.cible { border-color: var(--formules); }
+.mot-choix.juste { background: var(--juste); border-color: var(--potions); color: #10261C; }
+.mot-choix.faux { opacity: 0.4; }
+.revele .grille .mot-choix { min-height: 54px; font-size: 28px; }
+.revele .toucher.grille { gap: 8px 14px; }
+#bulle { width: 100%; }
 .bulle {
-  position: absolute; left: 18px; right: 18px; bottom: 14px; background: var(--panneau); color: var(--texte);
+  background: var(--panneau); color: var(--texte);
   border: 2px solid var(--or); border-radius: 16px; padding: 12px 16px; font-size: 22px; line-height: 1.3; text-align: left;
   display: flex; gap: 10px; align-items: flex-start;
 }

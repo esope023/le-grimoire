@@ -122,8 +122,8 @@
   const FR = () => window.GRIMOIRE_FRANCAIS;
   const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  function homophone() {
-    const groupes = FR().homophones;
+  // Sert aux homophones (a / à…) et aux mots jumeaux (mer / mère / maire…).
+  function homophone(theme, groupes) {
     const nom = pick(Object.keys(groupes));
     const g = groupes[nom];
     const i = rnd(0, g.phrases.length - 1);
@@ -131,7 +131,7 @@
     const debut = phrase.startsWith("___");
     const f = (m) => (debut ? majuscule(m) : m);
     return {
-      id: `homo:${nom}:${i}`, theme: "homo", type: "phrase",
+      id: `${theme}:${nom}:${i}`, theme, type: "phrase",
       consigne: `Choisis : ${g.mots.join(" ou ")}`, enonce: phrase,
       bonne: f(bonne), choix: g.mots.map(f),
       indice: g.astuce, explication: phrase.replace("___", f(bonne))
@@ -220,7 +220,9 @@
   function conjugaison(temps) {
     const verbes = FR().verbes;
     const v = pick(verbes);
-    const pers = pick(PERSONNES);
+    // Une fois sur trois, le sujet n'est pas un pronom : « mes amis », « Alice »…
+    const sujet = Math.random() < 1 / 3 ? pick(FR().sujets) : null;
+    const pers = sujet ? { p: sujet[0], i: PERSONNES.find((x) => x.p === sujet[1]).i } : pick(PERSONNES);
     const formes = conjugue(v, temps);
     const autre = conjugue(v, temps === "pres" ? "imp" : "pres");
     const bonne = formes[pers.i];
@@ -237,10 +239,109 @@
     else if (v.g === 1) indice = "Au présent, les verbes en -er finissent par : -e, -es, -e, -ons, -ez, -ent.";
     else if (v.g === 2) indice = "Au présent, les verbes comme finir font : -is, -is, -it, -issons, -issez, -issent.";
     else indice = `« ${v.inf} » est un verbe à connaître par cœur. Récite-le dans ta tête : je…, tu…, il…`;
+    if (sujet) indice = `Remplace « ${sujet[0]} » par « ${sujet[1]} ». ` + indice;
     return {
       id: `${temps}:${v.inf}:${pers.p}`, theme: temps, type: "phrase",
       consigne: `Conjugue « ${v.inf} » ${nomTemps}`, enonce,
       bonne, choix: shuffle(choix), indice, explication: enonce.replace("___", bonne)
+    };
+  }
+
+  /* ---------------------- Orthographe et grammaire ---------------------- */
+
+  const GR = () => window.GRIMOIRE_GRAMMAIRE;
+
+  function sOuSs() {
+    const [trou, bonne] = pick(GR().sOuSs);
+    const [avant, apres] = trou.split("___");
+    const voyelle = /[aeiouyéèêâîôû]/i;
+    const entreVoyelles = voyelle.test(avant.slice(-1)) && voyelle.test(apres[0]);
+    const regle = !entreVoyelles ? "Il n'est pas entre deux voyelles : un seul s suffit."
+      : bonne === "ss" ? "Entre deux voyelles, il faut ss pour faire le son « sss »."
+        : "Entre deux voyelles, un seul s fait le son « zzz ».";
+    return {
+      id: `sss:${trou}`, theme: "sss", type: "mot",
+      consigne: "s ou ss ?", enonce: trou, bonne, choix: ["s", "ss"],
+      indice: entreVoyelles
+        ? "Il y a une voyelle de chaque côté. Lis le mot : si tu entends « zzz », écris s. Si tu entends « sss », écris ss."
+        : "Regarde les lettres de chaque côté du trou. On écrit ss seulement entre deux voyelles.",
+      explication: `${avant}${bonne}${apres}. ${regle}`
+    };
+  }
+
+  const NATURES = {
+    inv: ["mot invariable", "Il s'écrit toujours pareil, au singulier comme au pluriel."],
+    nc: ["nom commun", "On peut mettre « un », « une » ou « des » devant."],
+    det: ["déterminant", "C'est un petit mot placé devant un nom."],
+    np: ["nom propre", "C'est le nom d'une personne, d'un lieu ou d'une fête : il prend toujours une majuscule."],
+    v: ["verbe", "On peut le conjuguer : hier, aujourd'hui, demain."],
+    pro: ["pronom personnel", "Il remplace un nom : je, tu, il, elle, nous, vous, ils, elles."]
+  };
+
+  function nature() {
+    const [phrase, mots] = pick(GR().natures);
+    const mot = pick(Object.keys(mots));
+    const [bonne, astuce] = NATURES[mots[mot]];
+    const autres = shuffle(Object.values(NATURES).map((n) => n[0]).filter((n) => n !== bonne)).slice(0, 3);
+    return {
+      id: `nature:${phrase}:${mot}`, theme: "nature", type: "phrase",
+      consigne: "Quelle est la nature du mot en couleur ?", enonce: phrase, cible: mot,
+      bonne, choix: shuffle([bonne, ...autres]),
+      indice: astuce, explication: `« ${mot} » : ${bonne}. ${astuce}`
+    };
+  }
+
+  const sansPonctuation = (m) => m.replace(/[.,!?;:]/g, "");
+  const ASTUCE_ADJECTIF = "Un adjectif dit comment est une personne, un animal ou une chose : grand, rouge, drôle…";
+
+  // Questions « toucher » : on touche un ou plusieurs mots (bons = positions des bonnes réponses).
+  function adjectifsListe() {
+    const n = rnd(2, 3);
+    const adjs = shuffle(GR().adjectifs).slice(0, n);
+    const mots = shuffle([...adjs, ...shuffle(GR().autresMots).slice(0, 6 - n)]);
+    return {
+      id: `adj:liste:${adjs.slice().sort().join("+")}`, theme: "adj", type: "toucher", grille: true,
+      consigne: `Touche les ${n} adjectifs`, mots, bons: mots.map((m, i) => (adjs.includes(m) ? i : -1)).filter((i) => i >= 0),
+      indice: ASTUCE_ADJECTIF, explication: `Les adjectifs : ${adjs.join(", ")}.`
+    };
+  }
+
+  function adjectifsPhrase() {
+    const [phrase, adjs] = pick(GR().phrasesAdjectifs);
+    const mots = phrase.split(" ");
+    const liste = Object.keys(adjs);
+    const bons = mots.map((m, i) => (liste.includes(sansPonctuation(m)) ? i : -1)).filter((i) => i >= 0);
+    return {
+      id: `adj:phrase:${phrase}`, theme: "adj", type: "toucher",
+      consigne: bons.length > 1 ? `Touche les ${bons.length} adjectifs de la phrase` : "Touche l'adjectif de la phrase",
+      mots, bons, indice: ASTUCE_ADJECTIF,
+      explication: liste.map((a) => `« ${a} » décrit « ${adjs[a]} ».`).join(" ")
+    };
+  }
+
+  function adjectifNom() {
+    const [phrase, adjs] = pick(GR().phrasesAdjectifs);
+    const adj = pick(Object.keys(adjs));
+    const mots = phrase.split(" ");
+    return {
+      id: `adj:nom:${phrase}:${adj}`, theme: "adj", type: "toucher",
+      consigne: `Touche le nom que décrit « ${adj} »`, mots,
+      cible: adj, bons: [mots.findIndex((m) => sansPonctuation(m) === adjs[adj])],
+      indice: `Pose la question : qui est-ce qui est « ${adj} » ?`,
+      explication: `« ${adj} » décrit « ${adjs[adj]} ».`
+    };
+  }
+
+  const GENRES = { MS: "masculin singulier", FS: "féminin singulier", MP: "masculin pluriel", FP: "féminin pluriel" };
+
+  function genreNombre() {
+    const [gn, code, preuve] = pick(GR().groupes);
+    return {
+      id: `genre:${gn}`, theme: "genre", type: "mot",
+      consigne: "Quel est le genre et le nombre ?", enonce: gn,
+      bonne: GENRES[code], choix: Object.values(GENRES),
+      indice: "Genre : essaie « un » (masculin) ou « une » (féminin) devant le nom. Nombre : y en a-t-il un seul, ou plusieurs ?",
+      explication: `${gn} : on dit « ${preuve} », donc ${GENRES[code]}.`
     };
   }
 
@@ -250,7 +351,12 @@
     add: { matiere: "potions", nom: "Additions", court: "Additions", fab: (o) => addition(o.niveau) },
     sub: { matiere: "potions", nom: "Soustractions", court: "Soustractions", fab: (o) => soustraction(o.niveau) },
     mul: { matiere: "potions", nom: "Tables de multiplication", court: "Tables", fab: (o) => multiplication(o.table) },
-    homo: { matiere: "formules", nom: "Homophones", court: "Homophones", fab: () => homophone() },
+    homo: { matiere: "formules", nom: "Homophones", court: "Homophones", fab: () => homophone("homo", FR().homophones) },
+    jum: { matiere: "formules", nom: "Mots jumeaux", court: "Mots jumeaux", fab: () => homophone("jum", GR().jumeaux) },
+    sss: { matiere: "formules", nom: "s ou ss", court: "S ou SS", fab: () => sOuSs() },
+    nature: { matiere: "formules", nom: "Nature des mots", court: "Nature des mots", fab: () => nature() },
+    adj: { matiere: "formules", nom: "Adjectifs", court: "Adjectifs", fab: () => pick([adjectifsListe, adjectifsPhrase, adjectifNom])() },
+    genre: { matiere: "formules", nom: "Genre et nombre", court: "Genre et nombre", fab: () => genreNombre() },
     inv: { matiere: "formules", nom: "Mots invariables", court: "Mots invariables", fab: () => invariable() },
     pres: { matiere: "formules", nom: "Présent", court: "Présent", fab: () => conjugaison("pres") },
     imp: { matiere: "formules", nom: "Imparfait", court: "Imparfait", fab: () => conjugaison("imp") },

@@ -151,6 +151,12 @@ window.GRIMOIRE_FRANCAIS = {
     ["combien", "Tu as ___ de billes ?", ["conbien", "combiens", "combein"]]
   ],
 
+  /* Sujets autres que les pronoms : [sujet, pronom qui le remplace] */
+  sujets: [
+    ["Alice", "elle"], ["mon frère", "il"], ["la sorcière", "elle"], ["le hibou", "il"],
+    ["mes amis", "ils"], ["les élèves", "ils"], ["mes sœurs", "elles"], ["Tom et Zoé", "ils"]
+  ],
+
   /*
     Verbes pour la conjugaison (présent et imparfait).
     groupe 1 et 2 : conjugués automatiquement. « irr » : formes écrites à la main
@@ -202,6 +208,18 @@ window.GRIMOIRE_FRANCAIS = {
       imp: ["voulais", "voulais", "voulait", "voulions", "vouliez", "voulaient"] },
     { inf: "prendre", suite: "le train",
       pres: ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
-      imp: ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"] }
+      imp: ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"] },
+    { inf: "partir", suite: "en voyage",
+      pres: ["pars", "pars", "part", "partons", "partez", "partent"],
+      imp: ["partais", "partais", "partait", "partions", "partiez", "partaient"] },
+    { inf: "sortir", suite: "du château",
+      pres: ["sors", "sors", "sort", "sortons", "sortez", "sortent"],
+      imp: ["sortais", "sortais", "sortait", "sortions", "sortiez", "sortaient"] },
+    { inf: "boire", suite: "un jus de citrouille",
+      pres: ["bois", "bois", "boit", "buvons", "buvez", "boivent"],
+      imp: ["buvais", "buvais", "buvait", "buvions", "buviez", "buvaient"] },
+    { inf: "lire", suite: "un grimoire",
+      pres: ["lis", "lis", "lit", "lisons", "lisez", "lisent"],
+      imp: ["lisais", "lisais", "lisait", "lisions", "lisiez", "lisaient"] }
   ]
 };

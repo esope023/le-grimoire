@@ -6,7 +6,8 @@
   const stage = document.getElementById("stage");
   const NB_QUESTIONS = 10;
 
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // Prépare un texte pour l'écran ; les espaces de « », ? ! : ; ne passent jamais à la ligne.
+  const esc = (s) => String(s).replace(/« /g, "«\u00a0").replace(/ ([»?!:;])/g, "\u00a0$1").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   /* ---------------------------- Mise à l'échelle ---------------------------- */
   function ajuster() {
@@ -56,8 +57,8 @@
     const e = P.etat;
     const h = new Date().getHours();
     const salut = h >= 18 || h < 5 ? "Bonsoir" : "Bonjour";
-    const duesP = P.erreursDues(["add", "sub", "mul"]).length;
-    const duesF = P.erreursDues(["homo", "inv", "pres", "imp", "sem"]).length;
+    const duesP = P.erreursDues(themesDe("potions-mix")).length;
+    const duesF = P.erreursDues(themesDe("formules-mix")).length;
     const pts = e.points % 200;
     afficher("accueil", `
       ${decorEtoiles}
@@ -79,7 +80,7 @@
         <button class="parchemin carte-matiere" data-action="menu" data-arg="formules">
           <div class="medaillon prune">${D.formule()}</div>
           <h2>Formules</h2>
-          <p>Homophones, mots invariables, conjugaison</p>
+          <p>Orthographe, grammaire, conjugaison</p>
           <span class="badge prune">${duesF ? `${duesF} à revoir` : "10 questions"}</span>
         </button>
       </div>
@@ -110,19 +111,53 @@
     formules: {
       titre: "Formules", sous: "Choisis ta formule",
       items: [
-        { theme: "homo", d: "a/à, et/est, son/sont…" },
-        { theme: "inv", d: "Toujours, beaucoup…" },
-        { theme: "pres", d: "Conjugaison" },
-        { theme: "imp", d: "Conjugaison" },
+        { theme: "orthographe-mix", n: "Orthographe", d: "Bien écrire les mots", action: "menu", vers: "orthographe" },
+        { theme: "grammaire-mix", n: "Grammaire", d: "Noms, verbes, adjectifs…", action: "menu", vers: "grammaire" },
+        { theme: "conjugaison-mix", n: "Conjugaison", d: "Présent, imparfait", action: "menu", vers: "conjugaison" },
         { theme: "sem", d: "La leçon de la semaine", siMots: true },
         { theme: "formules-mix", n: "Grand mélange", d: "Un peu de tout" }
       ]
+    },
+    orthographe: {
+      titre: "Orthographe", sous: "Choisis ta formule", parent: "formules",
+      items: [
+        { theme: "homo", d: "a/à, et/est, son/sont…" },
+        { theme: "jum", d: "mer, mère, maire…" },
+        { theme: "inv", d: "Toujours, beaucoup…" },
+        { theme: "sss", d: "Une tasse, une chaise…" },
+        { theme: "orthographe-mix", n: "Mélange", d: "Toute l'orthographe" }
+      ]
+    },
+    grammaire: {
+      titre: "Grammaire", sous: "Choisis ta formule", parent: "formules",
+      items: [
+        { theme: "nature", d: "Nom, verbe, déterminant…" },
+        { theme: "adj", d: "Touche les bons mots" },
+        { theme: "genre", d: "Masculin, féminin, pluriel" },
+        { theme: "grammaire-mix", n: "Mélange", d: "Toute la grammaire" }
+      ]
+    },
+    conjugaison: {
+      titre: "Conjugaison", sous: "Choisis ta formule", parent: "formules",
+      items: [
+        { theme: "pres", d: "Aujourd'hui, je chante" },
+        { theme: "imp", d: "Autrefois, je chantais" },
+        { theme: "conjugaison-mix", n: "Mélange", d: "Présent et imparfait" }
+      ]
     }
   };
+  const MELANGES = {
+    "potions-mix": ["add", "sub", "mul"],
+    "orthographe-mix": ["homo", "jum", "inv", "sss"],
+    "grammaire-mix": ["nature", "adj", "genre"],
+    "conjugaison-mix": ["pres", "imp"]
+  };
   const themesDe = (theme) => {
-    if (theme === "potions-mix") return ["add", "sub", "mul"];
-    if (theme === "formules-mix") return ["homo", "inv", "pres", "imp"].concat(aDesMotsSemaine() ? ["sem"] : []);
-    return [theme];
+    if (theme === "formules-mix") {
+      return [...MELANGES["orthographe-mix"], ...MELANGES["grammaire-mix"], ...MELANGES["conjugaison-mix"]]
+        .concat(aDesMotsSemaine() ? ["sem"] : []);
+    }
+    return MELANGES[theme] || [theme];
   };
   const aDesMotsSemaine = () => !!(window.GRIMOIRE_SEMAINE && window.GRIMOIRE_SEMAINE.mots && window.GRIMOIRE_SEMAINE.mots.length);
 
@@ -136,13 +171,13 @@
           const dues = P.erreursDues(themesDe(it.theme)).length;
           const nom = it.n || Q.THEMES[it.theme].court;
           const titreSemaine = it.theme === "sem" && window.GRIMOIRE_SEMAINE.titre;
-          return `<button class="parchemin choix-theme" data-action="${it.action || "seance"}" data-arg="${it.theme}" ${i === 0 ? "data-defaut" : ""}>
+          return `<button class="parchemin choix-theme" data-action="${it.action || "seance"}" data-arg="${it.vers || it.theme}" ${i === 0 ? "data-defaut" : ""}>
             ${dues ? `<span class="revoir">${dues} à revoir</span>` : ""}
             <span class="n">${esc(titreSemaine || nom)}</span><span class="d">${esc(it.d)}</span></button>`;
         }).join("")}
       </div>`);
     ecranCourant = "menu";
-    retourVers = accueil;
+    retourVers = m.parent ? () => menu(m.parent) : accueil;
   }
 
   function tables() {
@@ -160,7 +195,7 @@
     const themes = themesDe(theme);
     let dues = P.erreursDues(themes);
     if (table) dues = dues.filter((e) => e.q.table === table);
-    const questions = Q.shuffle(dues).slice(0, 3).map((e) => Object.assign({}, e.q, { choix: Q.shuffle(e.q.choix), revision: true }));
+    const questions = Q.shuffle(dues).slice(0, 3).map((e) => Object.assign({}, e.q, e.q.choix ? { choix: Q.shuffle(e.q.choix) } : {}, { revision: true }));
     const ids = new Set(questions.map((q) => q.id));
     let essais = 0;
     while (questions.length < NB_QUESTIONS && essais < 300) {
@@ -183,6 +218,9 @@
     const matiere = th === "potions-mix" || (Q.THEMES[th] && Q.THEMES[th].matiere === "potions") ? "Potions" : "Formules";
     let sous;
     if (th === "mul" && seance.table) sous = `La table de ${seance.table}`;
+    else if (th === "orthographe-mix") sous = "Orthographe";
+    else if (th === "grammaire-mix") sous = "Grammaire";
+    else if (th === "conjugaison-mix") sous = "Conjugaison";
     else if (th.endsWith("-mix")) sous = "Grand mélange";
     else sous = th === "sem" ? window.GRIMOIRE_SEMAINE.titre : Q.THEMES[th].court;
     return { matiere, sous };
@@ -190,10 +228,20 @@
 
   function classeTaille(choix) {
     const max = Math.max(...choix.map((c) => c.length));
-    return max <= 6 ? "" : max <= 9 ? "m" : max <= 12 ? "s" : "xs";
+    return max <= 6 ? "" : max <= 9 ? "m" : max <= 12 ? "s" : max <= 16 ? "xs" : "xs deux-lignes";
   }
 
+  const lettre = "A-Za-zÀ-ÖØ-öø-ÿŒœ";
   function texteEnonce(q, rempli) {
+    if (q.type === "toucher") {
+      return q.mots.map((m, k) => {
+        const cible = q.cible && m.replace(/[.,!?;:]/g, "") === q.cible;
+        return `<button class="mot-choix ${cible ? "cible" : ""}" data-action="toucher" data-arg="${k}" ${k === 0 ? "data-defaut" : ""}>${esc(m)}</button>`;
+      }).join("");
+    }
+    if (q.cible) {
+      return esc(q.enonce).replace(new RegExp(`(^|[^${lettre}])(${esc(q.cible)})(?![${lettre}])`), '$1<span class="cible">$2</span>');
+    }
     const parts = esc(q.enonce).split("___");
     const trou = rempli ? `<span class="trou rempli">${esc(q.bonne)}</span>` : `<span class="trou">?</span>`;
     return parts.join(trou);
@@ -208,7 +256,8 @@
       const c = r ? (r.premier ? "ok" : r.trouve ? "moyen" : "rev") : k === seance.i ? "ici" : "";
       return `<div class="${c}"></div>`;
     }).join("");
-    const taille = classeTaille(q.choix);
+    const toucher = q.type === "toucher";
+    const taille = toucher ? "" : classeTaille(q.choix);
     afficher("question", `
       <div class="barre-titre">
         <button class="rond" data-action="quitter" aria-label="Retour au château">${D.retour()}</button>
@@ -217,14 +266,14 @@
         <button class="btn-contour" data-action="indice" style="font-size:22px">${D.indice()}Indice</button>
       </div>
       <div class="fioles" role="img" aria-label="Avancement">${fioles}</div>
-      <div class="parchemin enonce">
+      <div class="parchemin enonce ${toucher ? "a-toucher" : ""}">
         <span class="consigne">${q.revision ? "On revoit celle-ci ! · " : ""}${esc(q.consigne)}</span>
-        <span class="texte ${q.type}" id="texte">${texteEnonce(q, false)}</span>
+        <span class="texte ${q.type} ${q.grille ? "grille" : ""}" id="texte">${texteEnonce(q, false)}</span>
         <span class="message" id="message">&nbsp;</span>
         <div id="bulle"></div>
       </div>
       <div class="reponses" id="reponses">
-        ${q.choix.map((c, k) => `<button class="reponse ${taille}" data-action="repondre" data-arg="${esc(c)}" ${k === 0 ? "data-defaut" : ""}>${esc(c)}</button>`).join("")}
+        ${toucher ? "" : q.choix.map((c, k) => `<button class="reponse ${taille}" data-action="repondre" data-arg="${esc(c)}" ${k === 0 ? "data-defaut" : ""}>${esc(c)}</button>`).join("")}
       </div>`);
     retourVers = demanderQuitter;
     ajusterTexte();
@@ -272,10 +321,46 @@
     seance.resultats[seance.i] = { q: nettoyer(q), premier: false, trouve: false };
     document.getElementById("texte").innerHTML = texteEnonce(q, true);
     msg.className = "message doux"; msg.textContent = "Ce n'est pas grave !";
+    montrerExplication(q);
+  }
+
+  function montrerExplication(q) {
+    stage.querySelector(".enonce").classList.add("revele");
     document.getElementById("bulle").innerHTML = `<div class="bulle">${D.indice()}<span>${esc(q.explication)}<br>Elle reviendra dans quelques jours.</span></div>`;
     document.getElementById("reponses").innerHTML = `<button class="btn-or continuer" data-action="suivante" data-defaut>Continuer</button>`;
     ajusterTexte();
-    setTimeout(() => { seance && (seance.verrou = false); focaliser(); }, 50);
+    setTimeout(() => { seance && (seance.verrou = false); focaliser(".continuer"); }, 50);
+  }
+
+  // Questions « toucher » : on trouve un ou plusieurs mots, un par un.
+  function toucher(btn, k) {
+    if (!seance || seance.verrou || btn.classList.contains("juste") || btn.classList.contains("faux")) return;
+    const q = seance.questions[seance.i];
+    const msg = document.getElementById("message");
+    const mots = Array.from(stage.querySelectorAll(".mot-choix"));
+    if (q.bons.includes(k)) {
+      btn.classList.add("juste");
+      const reste = q.bons.filter((b) => !mots[b].classList.contains("juste")).length;
+      msg.className = "message";
+      if (reste) { S.clic(); msg.textContent = `Oui ! Encore ${reste}.`; return; }
+      seance.verrou = true;
+      msg.textContent = seance.essais === 0 ? Q.pick(BRAVO) : "Oui, c'est ça !";
+      S.juste();
+      seance.resultats[seance.i] = { q: nettoyer(q), premier: seance.essais === 0, trouve: true };
+      setTimeout(suivante, 1300);
+      return;
+    }
+    seance.essais++;
+    btn.classList.add("faux", "secoue");
+    S.encore();
+    msg.className = "message doux";
+    if (seance.essais === 1) { msg.textContent = "Presque ! Essaie encore."; return; }
+    seance.verrou = true;
+    seance.resultats[seance.i] = { q: nettoyer(q), premier: false, trouve: false };
+    q.bons.forEach((b) => mots[b].classList.add("juste"));
+    mots.forEach((m) => { m.disabled = true; });
+    msg.textContent = "Ce n'est pas grave !";
+    montrerExplication(q);
   }
 
   const nettoyer = (q) => { const c = Object.assign({}, q); delete c.revision; return c; };
@@ -291,7 +376,7 @@
       const b = Q.pick(mauvais); b.classList.add("cache"); b.disabled = true;
     }
     ajusterTexte();
-    focaliser(".reponse:not([disabled])");
+    focaliser(".reponse:not([disabled]), .mot-choix");
   }
 
   function suivante() {
@@ -415,14 +500,15 @@
 
   const ACTIONS = {
     commencer: () => { S.tresor(); accueil(); },
-    menu: (arg) => { menu(arg); retourVers = accueil; },
+    menu: (arg) => menu(arg),
     seance: (arg, el) => demarrerSeance(arg, el.dataset.table ? Number(el.dataset.table) : null),
     tables: () => tables(),
     repondre: (arg, el) => repondre(el, arg),
+    toucher: (arg, el) => toucher(el, Number(arg)),
     indice: () => indice(),
     suivante: () => suivante(),
     quitter: () => demanderQuitter(),
-    "fermer-voile": () => { const v = stage.querySelector(".voile"); if (v) v.remove(); focaliser(".reponse:not([disabled])"); },
+    "fermer-voile": () => { const v = stage.querySelector(".voile"); if (v) v.remove(); focaliser(".reponse:not([disabled]), .mot-choix:not([disabled])"); },
     accueil: () => { seance = null; accueil(); },
     rejouer: () => demarrerSeance(seance.theme, seance.table),
     tresors: () => tresors(),
@@ -448,7 +534,7 @@
     if (!el || el.disabled) return;
     const action = el.dataset.action;
     if (!action || !ACTIONS[action]) return;
-    if (action !== "repondre") S.clic();
+    if (action !== "repondre" && action !== "toucher") S.clic();
     ACTIONS[action](el.dataset.arg, el);
   }
 

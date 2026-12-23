@@ -2,7 +2,7 @@
 
 Petite app de révision pour le CE2, dans une école de sorcellerie imaginaire :
 **Potions** pour les maths (additions, soustractions, tables) et **Formules** pour le français
-(homophones, mots invariables, présent, imparfait).
+(orthographe, grammaire, conjugaison).
 
 - Sans publicité, sans compte, sans aucune donnée envoyée : la progression reste sur l'appareil.
 - Pensée pour un écran carré tactile 720×720 avec croix et boutons A/B/X/Y.
@@ -14,6 +14,7 @@ Petite app de révision pour le CE2, dans une école de sorcellerie imaginaire :
 
 - Mots à apprendre : `contenu/semaine.js` (une ligne par mot).
 - Nouvelles phrases d'homophones, mots invariables, verbes : `contenu/francais.js`.
+- Mots jumeaux, s ou ss, nature des mots, adjectifs, genre et nombre : `contenu/grammaire.js`.
 
 ## Commandes
 
