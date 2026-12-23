@@ -271,6 +271,35 @@
     });
   }
 
+  // Boîtes de cubes : barres de 10, plaques de 100 et cubes groupés par 5.
+  function boites() {
+    const petite = Math.random() < 0.5; // moins de 100 cubes, ou entre 100 et 200
+    const total = (b) => 100 * b[0] + 10 * b[1] + b[2];
+    const tirer = () => {
+      const forme = rnd(0, 2);
+      if (petite) return forme === 0 ? [0, rnd(5, 9), rnd(0, 4)] : forme === 1 ? [0, 0, rnd(9, 17) * 5] : [0, rnd(2, 5), rnd(15, 38)];
+      return forme === 0 ? [0, rnd(11, 18), rnd(0, 9)] : forme === 1 ? [1, rnd(0, 3), rnd(20, 60)] : [1, rnd(4, 9), rnd(0, 9)];
+    };
+    const signe = (b) => `boite:${b.join(":")}`;
+    if (Math.random() < 0.3) {
+      const b = tirer(), n = total(b);
+      return { id: `cub:compte:${b.join("-")}`, theme: "cub", type: "figure", figure: signe(b), consigne: "Combien de cubes dans la boîte ?",
+        bonne: String(n), choix: choixNumeriques(n, [n + 10, n - 10, n + 5, n - 5, n + 1], 4),
+        indice: "Une plaque : 100. Une barre : 10. Les petits cubes sont groupés par 5 : deux groupes font 10.",
+        explication: `${[100 * b[0], 10 * b[1], b[2]].filter(Boolean).join(" + ")} = ${n}` };
+    }
+    let trois;
+    do trois = [tirer(), tirer(), tirer()]; while (new Set(trois.map(total)).size < 3);
+    const mots = trois.map(signe), n = trois.map(total);
+    const ordre = [0, 1, 2].sort((a, b) => n[a] - n[b]);
+    const plus = Math.random() < 0.5;
+    return { id: `cub:${plus ? "plus" : "ordre"}:${n.join("-")}`, theme: "cub", type: "toucher", grille: true, mots,
+      ordre: !plus, bons: plus ? [ordre[2]] : ordre,
+      consigne: plus ? "Dans quelle boîte y a-t-il le plus de cubes ?" : "Touche les boîtes, du moins au plus de cubes",
+      indice: "Compte chaque boîte. Une plaque : 100. Une barre : 10. Deux groupes de 5 petits cubes : 10.",
+      explication: `De haut en bas : ${n.join(", ")} cubes.` };
+  }
+
   function comparaison() {
     const c = rnd(1, 9), d = rnd(0, 9), u = rnd(0, 9);
     const n = 100 * c + 10 * d + u;
@@ -460,6 +489,16 @@
   }
 
   function invariable() {
+    if (window.GRIMOIRE_FRANCAIS.famillesInvariables && Math.random() < 0.15) {
+      const F = FR().famillesInvariables, nom = pick(Object.keys(F)), n = rnd(2, 3);
+      const bonnes = shuffle(F[nom]).slice(0, n);
+      const autres = shuffle(Object.keys(F).filter((k) => k !== nom).flatMap((k) => F[k])).slice(0, 6 - n);
+      const mots = shuffle([...bonnes, ...autres]);
+      return { id: `inv:famille:${bonnes.slice().sort().join("+")}`, theme: "inv", type: "toucher", grille: true, mots,
+        consigne: `Touche les ${n} mots ${nom}`, bons: mots.map((m, i) => (bonnes.includes(m) ? i : -1)).filter((i) => i >= 0),
+        indice: { "de lieu": "Ils répondent à la question « où ? ».", "de quantité": "Ils répondent à la question « combien ? ».", "de cause": "Ils servent à demander ou à donner une raison." }[nom],
+        explication: `Mots ${nom} : ${bonnes.join(", ")}.` };
+    }
     const liste = FR().invariables;
     const i = rnd(0, liste.length - 1);
     const [mot, phrase, pieges] = liste[i];
@@ -499,7 +538,8 @@
 
   const CONTEXTES = {
     pres: ["Aujourd'hui,", "En ce moment,", "Maintenant,", "Ce soir,"],
-    imp: ["Autrefois,", "L'an dernier,", "Avant,", "Il y a longtemps,", "Hier,"]
+    imp: ["Autrefois,", "Avant,", "Chaque été,"],
+    pc: ["Hier,", "Ce matin,", "Samedi dernier,", "Hier soir,"]
   };
 
   function conjugaison(temps) {
@@ -537,6 +577,18 @@
   const GR = () => window.GRIMOIRE_GRAMMAIRE;
 
   function sOuSs() {
+    const forme = Math.random();
+    if (forme < 0.2) {
+      const [texte, bonne, pieges] = pick(GR().devinettes);
+      return { id: `sss:dev:${bonne}`, theme: "sss", type: "phrase", consigne: "Devinette : trouve le mot bien écrit", enonce: texte, bonne,
+        choix: shuffle([bonne, ...pieges]), indice: "Entre deux voyelles, ss fait « sss » et un seul s fait « zzz ».", explication: `C'est ${bonne}.` };
+    }
+    if (forme < 0.4) {
+      const [phrase, bonne, autre] = pick(GR().paires);
+      return { id: `sss:paire:${phrase}`, theme: "sss", type: "phrase", consigne: `Choisis : ${[bonne, autre].sort().join(" ou ")}`, enonce: phrase, bonne,
+        choix: [bonne, autre].sort(), indice: "Lis les deux mots : ss fait « sss », un seul s fait « zzz ». Lequel va dans la phrase ?",
+        explication: phrase.replace("___", bonne) };
+    }
     const [trou, bonne] = pick(GR().sOuSs);
     const [avant, apres] = trou.split("___");
     const voyelle = /[aeiouyéèêâîôû]/i;
@@ -560,10 +612,25 @@
     det: ["déterminant", "C'est un petit mot placé devant un nom."],
     np: ["nom propre", "C'est le nom d'une personne, d'un lieu ou d'une fête : il prend toujours une majuscule."],
     v: ["verbe", "On peut le conjuguer : hier, aujourd'hui, demain."],
-    pro: ["pronom personnel", "Il remplace un nom : je, tu, il, elle, nous, vous, ils, elles."]
+    pro: ["pronom personnel", "Il remplace un nom : je, tu, il, elle, nous, vous, ils, elles."],
+    adj: ["adjectif", "Il dit comment est le nom. On peut mettre « il est » ou « elle est » devant."]
   };
 
   function nature() {
+    const forme = Math.random();
+    if (forme < 0.15) {
+      const [np, bonne, pieges] = pick(GR().nomsPropres);
+      return { id: `nature:np:${np}`, theme: "nature", type: "mot", consigne: "Quel nom commun va avec ce nom propre ?", enonce: np, bonne,
+        choix: shuffle([bonne, ...pieges]), indice: "Le nom propre est le nom précis, avec une majuscule. Le nom commun dit ce que c'est, en général.",
+        explication: `« ${np} » est un nom propre, « ${bonne} » est un nom commun.` };
+    }
+    if (forme < 0.45) {
+      const cle = pick(Object.keys(GR().motsSeuls)), mot = pick(GR().motsSeuls[cle]);
+      const [bonne, astuce] = NATURES[cle];
+      return { id: `nature:mot:${mot}`, theme: "nature", type: "mot", consigne: "Quelle est la nature de ce mot ?", enonce: mot, bonne,
+        choix: shuffle([bonne, ...shuffle(Object.values(NATURES).map((n) => n[0]).filter((n) => n !== bonne)).slice(0, 3)]),
+        indice: astuce, explication: `« ${mot} » : ${bonne}. ${astuce}` };
+    }
     const [phrase, mots] = pick(GR().natures);
     const mot = pick(Object.keys(mots));
     const [bonne, astuce] = NATURES[mots[mot]];
@@ -617,7 +684,25 @@
     };
   }
 
+  function infinitif() {
+    if (Math.random() < 0.5) {
+      const [forme, bonne, pieges] = pick(GR().infinitifs);
+      return { id: `verbe:inf:${forme}`, theme: "verbe", type: "mot", consigne: "Quel est l'infinitif de ce verbe ?", enonce: forme, bonne,
+        choix: shuffle([bonne, ...pieges]), indice: "Dis « il faut… » devant le verbe.", explication: `« ${forme} » : il faut ${bonne}.` };
+    }
+    const conjugues = Math.random() < 0.4, n = rnd(2, 3);
+    const bonnes = shuffle(conjugues ? GR().verbesConjugues : GR().verbesInfinitif).slice(0, n);
+    const autres = conjugues ? GR().verbesInfinitif : [...GR().verbesConjugues, ...GR().fauxInfinitifs];
+    const mots = shuffle([...bonnes, ...shuffle(autres).slice(0, 6 - n)]);
+    return { id: `verbe:tri:${bonnes.slice().sort().join("+")}`, theme: "verbe", type: "toucher", grille: true, mots,
+      consigne: conjugues ? `Touche les ${n} verbes conjugués` : `Touche les ${n} verbes à l'infinitif`,
+      bons: mots.map((m, i) => (bonnes.includes(m) ? i : -1)).filter((i) => i >= 0),
+      indice: "À l'infinitif, le verbe finit par -er, -ir, -re ou -oir, et on peut dire « il faut » devant.",
+      explication: `C'était : ${bonnes.join(", ")}.` };
+  }
+
   function verbeSujet() {
+    if (Math.random() < 0.4) return infinitif();
     const [groupes, s, v, inf, pieges] = pick(GR().verbeSujet);
     const phrase = groupes.join(" "), verbe = sansPonctuation(groupes[v]), sujet = groupes[s];
     const forme = rnd(0, 2);
@@ -662,7 +747,52 @@
       explication: phrases.map((p) => majuscule(p) + ".").join(" ") };
   }
 
+  // Former le passé composé : auxiliaire + participe passé.
+  function passeCompose() {
+    const v = pick(FR().verbes);
+    const pp = v.pp || v.inf.slice(0, -2) + (v.g === 2 ? "i" : "é");
+    const avecEtre = v.aux === "être";
+    // Avec être, le participe s'accorde : on garde les sujets dont on connaît le genre et le nombre.
+    const pronoms = avecEtre ? PERSONNES.filter((x) => ["il", "elle", "ils", "elles"].includes(x.p)) : PERSONNES;
+    const sujet = Math.random() < 1 / 3 ? pick(FR().sujets.filter((x) => !avecEtre || /^(ils?|elles?)$/.test(x[1]))) : null;
+    const pron = sujet ? sujet[1] : pick(pronoms).p;
+    const i = PERSONNES.find((x) => x.p === pron).i;
+    const auxiliaire = (inf) => FR().verbes.find((x) => x.inf === inf).pres;
+    const [bon, autre] = avecEtre ? [auxiliaire("être"), auxiliaire("avoir")] : [auxiliaire("avoir"), auxiliaire("être")];
+    const accord = { elle: "e", ils: "s", elles: "es" }[pron] || "";
+    const bonne = `${bon[i]} ${pp}${avecEtre ? accord : ""}`;
+    const pieges = [`${bon[i]} ${v.inf}`, `${autre[i]} ${pp}`];
+    if (avecEtre) pieges.push(...shuffle(["", "e", "s", "es"].filter((x) => x !== accord)).slice(0, 1).map((x) => `${bon[i]} ${pp}${x}`));
+    else pieges.push(`${pick(bon.filter((x) => x !== bon[i]))} ${pp}`);
+    const nom = sujet ? sujet[0] : pron === "je" ? "j'" : pron;
+    const enonce = `${pick(CONTEXTES.pc)} ${nom}${nom === "j'" ? "" : " "}___ ${v.suite}.`;
+    return {
+      id: `pc:${v.inf}:${nom}`, theme: "pc", type: "phrase", consigne: `Conjugue « ${v.inf} » au passé composé`, enonce, bonne,
+      choix: shuffle([bonne, ...pieges]),
+      indice: avecEtre
+        ? `« ${v.inf} » se conjugue avec être. Le participe s'accorde avec le sujet : -e au féminin, -s au pluriel.`
+        : "Il faut deux mots : le verbe avoir au présent, puis le participe passé (chanté, fini, pris…).",
+      explication: enonce.replace("___", bonne)
+    };
+  }
+
+  function passeOuImparfait() {
+    const [phrase, inf, bonne, temps, signal, pieges] = pick(FR().passes);
+    return {
+      id: `pci:${phrase}`, theme: "pci", type: "phrase", consigne: `Verbe « ${inf} » : passé composé ou imparfait ?`, enonce: phrase, bonne,
+      choix: shuffle([bonne, ...pieges]),
+      indice: "Une habitude, qui se répétait : imparfait. Une action finie, arrivée une fois : passé composé.",
+      explication: `« ${signal} » : ${temps === "imp" ? "c'était une habitude, donc imparfait" : "c'est arrivé une fois, donc passé composé"}. On écrit « ${bonne} ».`
+    };
+  }
+
   function etreAvoirAller() {
+    if (Math.random() < 0.4) {
+      const [phrase, bonne, autre] = pick(FR().etreOuAvoir);
+      const reste = shuffle(["es", "est", "sommes", "êtes", "sont", "as", "a", "avons", "avez", "ont"].filter((f) => f !== bonne && f !== autre)).slice(0, 2);
+      return { id: `eaa:ou:${phrase}`, theme: "eaa", type: "phrase", consigne: "Être ou avoir au présent ?", enonce: phrase, bonne,
+        choix: shuffle([bonne, autre, ...reste]), indice: "Essaie à l'imparfait : « était » ou « avait » ? Puis choisis la bonne personne.", explication: phrase.replace("___", bonne) };
+    }
     const [phrase, bonne, inf] = pick(FR().etreAvoirAller);
     const formes = Array.from(new Set(FR().verbes.find((v) => v.inf === inf).pres));
     return { id: `eaa:${phrase}`, theme: "eaa", type: "phrase", consigne: `Le verbe ${inf} au présent`, enonce: phrase, bonne,
@@ -682,6 +812,36 @@
     return { id: `term:${phrase}`, theme: "term", type: "phrase", consigne: "Mets la bonne terminaison", enonce: phrase, bonne, choix: shuffle([bonne, ...autres]),
       indice: "Regarde le sujet. Avec tu, souvent -s. Avec nous, -ons. Avec vous, -ez. Avec ils ou elles, -ent. Attention aux verbes spéciaux !",
       explication: phrase.replace("___", bonne) };
+  }
+
+  function adjectifOuNom() {
+    const [phrase, mot, code] = pick(GR().adjectifOuNom);
+    const bonne = NATURES[code][0];
+    return { id: `adj:ounom:${phrase}`, theme: "adj", type: "phrase", consigne: "Le mot en couleur : adjectif ou nom commun ?", enonce: phrase, cible: mot,
+      bonne, choix: ["adjectif", "nom commun"], indice: "Un nom commun a son déterminant : un, le, mon… Un adjectif accompagne un nom, et on peut le supprimer.",
+      explication: `Ici, « ${mot} » est un ${bonne}.` };
+  }
+
+  function accordAdjectif() {
+    const a = pick(GR().accords), [groupe, rang] = pick(a.groupes);
+    const bonne = a.formes[rang];
+    return { id: `adj:accord:${groupe}:${bonne}`, theme: "adj", type: "mot", consigne: "Accorde l'adjectif avec le nom", enonce: groupe, bonne,
+      choix: a.formes.slice(), indice: "Féminin : on ajoute souvent un e. Pluriel : on ajoute un s.", explication: `${groupe.replace("___", bonne)} : ${Object.values(GENRES)[rang]}.` };
+  }
+
+  function questions() {
+    if (Math.random() < 0.5) {
+      const [reponse, trou, bonne, pieges] = pick(GR().motsQuestions);
+      return { id: `quest:${reponse}`, theme: "quest", type: "phrase", consigne: `Réponse : « ${reponse} »`, enonce: trou, bonne,
+        choix: shuffle([bonne, ...pieges]), indice: "Où : un lieu. Quand : un moment. Pourquoi : une raison. Combien : un nombre.",
+        explication: `${trou.replace("___", bonne)} ${reponse}` };
+    }
+    const [parlee, trou, bonne, pieges] = pick(GR().tournures);
+    const inverse = !bonne.startsWith("Est-ce");
+    return { id: `quest:${bonne}:${trou}`, theme: "quest", type: "phrase", consigne: `Demande autrement : « ${parlee} »`, enonce: trou, bonne,
+      choix: shuffle([bonne, ...pieges]),
+      indice: inverse ? "Le verbe passe devant, avec un trait d'union. Entre deux voyelles : -t-." : "On écrit « est-ce que », et « est-ce qu' » devant une voyelle.",
+      explication: trou.replace("___", bonne) };
   }
 
   const GENRES = { MS: "masculin singulier", FS: "féminin singulier", MP: "masculin pluriel", FP: "féminin pluriel" };
@@ -709,6 +869,7 @@
     dix: { matiere: "potions", nom: "Fois 10, 100, 1000", court: "Fois 10, 100…", fab: () => foisDix() },
     pos: { matiere: "potions", nom: "Opérations posées", court: "Posées", fab: () => posee() },
     num: { matiere: "potions", nom: "Centaines, dizaines, unités", court: "Numération", fab: () => numeration() },
+    cub: { matiere: "potions", nom: "Boîtes de cubes", court: "Boîtes de cubes", fab: () => boites() },
     cmp: { matiere: "potions", nom: "Comparer", court: "Comparer", fab: () => comparaison() },
     suite: { matiere: "potions", nom: "Droite graduée", court: "Droite graduée", fab: () => suites() },
     frac: { matiere: "potions", nom: "Fractions", court: "Fractions", fab: () => fractions() },
@@ -717,10 +878,13 @@
     jum: { matiere: "formules", nom: "Mots jumeaux", court: "Mots jumeaux", fab: () => homophone("jum", GR().jumeaux) },
     sss: { matiere: "formules", nom: "s ou ss", court: "S ou SS", fab: () => sOuSs() },
     nature: { matiere: "formules", nom: "Nature des mots", court: "Nature des mots", fab: () => nature() },
-    adj: { matiere: "formules", nom: "Adjectifs", court: "Adjectifs", fab: () => pick([adjectifsListe, adjectifsPhrase, adjectifNom])() },
+    adj: { matiere: "formules", nom: "Adjectifs", court: "Adjectifs", fab: () => pick([adjectifsListe, adjectifsPhrase, adjectifNom, adjectifOuNom, accordAdjectif])() },
     verbe: { matiere: "formules", nom: "Verbe et sujet", court: "Verbe et sujet", fab: () => verbeSujet() },
     pron: { matiere: "formules", nom: "Pronoms", court: "Pronoms", fab: () => pronom() },
+    quest: { matiere: "formules", nom: "Poser des questions", court: "Questions", fab: () => questions() },
     ponct: { matiere: "formules", nom: "Points et majuscules", court: "Points et majuscules", fab: () => ponctuation() },
+    pc: { matiere: "formules", nom: "Passé composé", court: "Passé composé", fab: () => passeCompose() },
+    pci: { matiere: "formules", nom: "Passé composé ou imparfait", court: "Quel passé ?", fab: () => passeOuImparfait() },
     eaa: { matiere: "formules", nom: "Être, avoir, aller", court: "Être, avoir, aller", fab: () => etreAvoirAller() },
     term: { matiere: "formules", nom: "Terminaisons", court: "Terminaisons", fab: () => terminaison() },
     genre: { matiere: "formules", nom: "Genre et nombre", court: "Genre et nombre", fab: () => genreNombre() },

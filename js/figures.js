@@ -30,6 +30,30 @@
     return svg(L, H, s, nom);
   }
 
+  // Boîte de cubes « plaques:barres:cubes » ; les petits cubes sont groupés par 5, sur deux lignes.
+  function boite(code) {
+    const [c, d, u] = code.split(":").map(Number);
+    const trait = `stroke="${ENCRE}"`, pas = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    let s = "", x = 2;
+    for (let i = 0; i < c; i++) {
+      s += `<rect x="${x}" y="2" width="60" height="60" fill="#A9D3BC" ${trait} stroke-width="1.5"/>`;
+      s += `<path d="${pas.map((k) => `M${x + 6 * k} 2v60M${x} ${2 + 6 * k}h60`).join("")}" ${trait} stroke-width="0.6"/>`;
+      x += 68;
+    }
+    for (let i = 0; i < d; i++) {
+      if (i && i % 5 === 0) x += 4;
+      s += `<rect x="${x}" y="2" width="7" height="60" fill="#A9C6E8" ${trait} stroke-width="1.2"/>`;
+      s += `<path d="${pas.map((k) => `M${x} ${2 + 6 * k}h7`).join("")}" ${trait} stroke-width="0.6"/>`;
+      x += 10;
+    }
+    if (d) x += 5;
+    for (let i = 0; i < u; i++) {
+      const g = Math.floor(i / 5), [dx, dy] = [[0, 0], [16, 0], [8, 8], [0, 16], [16, 16]][i % 5];
+      s += `<rect x="${x + Math.floor(g / 2) * 31 + dx}" y="${4 + (g % 2) * 33 + dy}" width="7" height="7" fill="#F0C56B" ${trait} stroke-width="1.2"/>`;
+    }
+    return svg(290, 64, s, "Boîte de cubes").replace("<svg ", '<svg preserveAspectRatio="xMinYMid meet" ');
+  }
+
   // Droite graduée : 7 nombres, trois sont écrits, on cherche celui du « ? ».
   function droite(q, rempli) {
     let s = `<line x1="6" y1="34" x2="594" y2="34" stroke="${ENCRE}" stroke-width="5" stroke-linecap="round"/>`;
@@ -146,5 +170,5 @@
       <span class="cdu-total">= <span class="trou ${rempli ? "rempli" : ""}">${rempli ? q.bonne : "?"}</span></span>`;
   }
 
-  window.Figures = { fraction, droite, jetons, blocs, schema, posee, aidePosee, tableau, chiffres };
+  window.Figures = { fraction, boite, droite, jetons, blocs, schema, posee, aidePosee, tableau, chiffres };
 })();

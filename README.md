@@ -14,7 +14,7 @@ Petite app de révision pour le CE2, dans une école de sorcellerie imaginaire :
 
 - Mots à apprendre : `contenu/semaine.js` (une ligne par mot).
 - Nouvelles phrases d'homophones, mots invariables, verbes : `contenu/francais.js`.
-- Mots jumeaux, s ou ss, nature des mots, adjectifs, verbe et sujet, pronoms, ponctuation, genre et nombre : `contenu/grammaire.js`.
+- Mots jumeaux, s ou ss, infinitif, poser des questions, nature des mots, adjectifs, verbe et sujet, pronoms, ponctuation, genre et nombre : `contenu/grammaire.js`.
 - Petits problèmes : `contenu/maths.js`.
 
 ## Commandes
