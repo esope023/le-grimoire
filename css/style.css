@@ -21,8 +21,8 @@ body { touch-action: manipulation; user-select: none; -webkit-user-select: none;
   transform-origin: 0 0; overflow: hidden; background: var(--nuit);
   font-family: "Andika", sans-serif; color: var(--texte);
 }
-.ecran { position: absolute; inset: 0; padding: 30px 32px; display: flex; flex-direction: column; gap: 20px; }
-.decor { position: absolute; inset: 0; pointer-events: none; }
+.ecran { position: absolute; top: 0; right: 0; bottom: 0; left: 0; padding: 30px 32px; display: flex; flex-direction: column; }
+.decor { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
 
 h1, h2, .cinzel { font-family: "Cinzel", serif; font-weight: 800; margin: 0; }
 p { margin: 0; }
@@ -30,19 +30,19 @@ button { font-family: inherit; color: inherit; cursor: pointer; border: 0; backg
 button:focus { outline: none; }
 
 /* Repère de la manette : un halo doré autour du bouton choisi */
-.manette button:focus-visible, .manette button.focus {
+.manette button:focus {
   box-shadow: 0 0 0 5px var(--nuit), 0 0 0 10px var(--or) !important;
 }
 button:active { transform: scale(0.97); }
 
 /* En-tête */
-.entete { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.marque { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.entete { position: relative; display: flex; align-items: center; justify-content: space-between; }
+.marque { display: flex; align-items: center; min-width: 0; }
 .marque h1 { font-size: 40px; line-height: 1; color: var(--or); letter-spacing: 0.5px; white-space: nowrap; }
 .marque p { font-size: 24px; color: var(--texte2); margin-top: 2px; }
-.pastilles { display: flex; gap: 10px; align-items: center; }
+.pastilles { display: flex; align-items: center; }
 .pastille {
-  display: flex; align-items: center; gap: 8px; background: var(--panneau2); border: 2px solid var(--bord);
+  display: flex; align-items: center; background: var(--panneau2); border: 2px solid var(--bord);
   border-radius: 999px; padding: 8px 16px 8px 12px; font-size: 24px; font-weight: 700; white-space: nowrap;
 }
 .rond {
@@ -56,41 +56,41 @@ button:active { transform: scale(0.97); }
   box-shadow: 0 0 0 6px var(--nuit), 0 0 0 8px #3E3768; color: var(--encre);
 }
 .grille2 { position: relative; flex-grow: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; min-height: 0; }
-.carte-matiere { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; }
+.carte-matiere { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
 .carte-matiere .medaillon { width: 130px; height: 130px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
 .carte-matiere h2 { font-size: 40px; line-height: 1.05; }
 .carte-matiere p { font-size: 24px; line-height: 1.25; color: var(--encre2); }
-.badge { margin-top: 4px; color: #F7EEDA; border-radius: 999px; padding: 6px 18px; font-size: 20px; font-weight: 700; }
+.badge { color: #F7EEDA; border-radius: 999px; padding: 6px 18px; font-size: 20px; font-weight: 700; }
 .vert { background: var(--potions); } .prune { background: var(--formules); }
 
 /* Bandeau de la maison */
 .maison {
-  position: relative; display: flex; align-items: center; gap: 16px; background: var(--panneau);
+  position: relative; display: flex; align-items: center; background: var(--panneau);
   border: 2px solid var(--bord); border-radius: 20px; padding: 16px 18px;
 }
-.maison .infos { flex-grow: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.maison .infos { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
 .maison .nom { font-family: "Cinzel", serif; font-weight: 800; font-size: 24px; color: var(--or); white-space: nowrap; }
 .jauge { flex-grow: 1; height: 16px; border-radius: 999px; background: var(--nuit); border: 2px solid var(--bord); overflow: hidden; }
 .jauge > div { height: 100%; background: var(--barre); border-radius: 999px; }
 .btn-or {
-  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 72px; padding: 0 22px;
+  display: flex; align-items: center; justify-content: center; min-height: 72px; padding: 0 22px;
   background: var(--bouton); color: #2A1B0C; border-radius: 16px; font-size: 24px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
 }
 .btn-contour {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; padding: 0 18px;
+  display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 18px;
   border: 3px solid var(--or); color: var(--or); border-radius: 16px; font-size: 24px; font-weight: 700;
 }
 
 /* Barre de titre des écrans secondaires */
-.barre-titre { display: flex; align-items: center; gap: 14px; position: relative; }
-.barre-titre .titres { flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.barre-titre { display: flex; align-items: center; position: relative; }
+.barre-titre .titres { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
 .barre-titre .t1 { font-family: "Cinzel", serif; font-weight: 800; font-size: 34px; line-height: 1.05; color: var(--or); }
 .barre-titre .t2 { font-size: 22px; color: var(--texte2); }
 
 /* Menu d'une matière */
 .menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; flex-grow: 1; min-height: 0; grid-auto-rows: 1fr; }
 .choix-theme {
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
   padding: 12px 22px; text-align: left; position: relative;
 }
 .choix-theme .n { font-family: "Cinzel", serif; font-weight: 800; font-size: 28px; line-height: 1.1; }
@@ -112,7 +112,7 @@ button:active { transform: scale(0.97); }
 .fioles .ici { border: 3px solid var(--or); }
 .enonce {
   flex-grow: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 10px; padding: 16px 28px; text-align: center; min-height: 0;
+  padding: 16px 28px; text-align: center; min-height: 0;
 }
 .enonce .consigne { font-size: 24px; color: var(--encre2); }
 .enonce .texte { font-weight: 700; line-height: 1.15; }
@@ -163,7 +163,7 @@ button:active { transform: scale(0.97); }
 
 /* Étiquettes et matériel */
 .enonce .jetons { font-size: 30px; }
-.jetons .jetons, .jetons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.jetons .jetons, .jetons { display: flex; flex-wrap: wrap; justify-content: center; }
 .jetons b { border: 3px solid var(--encre); border-radius: 10px; padding: 0 10px; line-height: 1.35; background: #F6DFA8; }
 .jetons .j1000 { background: #D9A8CC; } .jetons .j100 { background: #A9D3BC; } .jetons .j10 { background: #A9C6E8; }
 .enonce .blocs, .enonce .figure { font-size: 40px; }
@@ -193,7 +193,7 @@ button:active { transform: scale(0.97); }
 .mot-choix { position: relative; }
 .mot-choix.a-refaire { opacity: 0.5; }
 .rang { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 24px; width: 38px; height: 38px; line-height: 38px; border-radius: 999px; background: var(--potions); color: #F7EEDA; }
-.enonce .toucher { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; width: 100%; font-size: 32px; }
+.enonce .toucher { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; font-size: 32px; }
 .enonce .toucher.grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .mot-choix {
   min-height: 64px; min-width: 56px; padding: 4px 14px; font-size: inherit; font-weight: 700; background: #FBF3DD;
@@ -209,7 +209,7 @@ button:active { transform: scale(0.97); }
 .bulle {
   background: var(--panneau); color: var(--texte);
   border: 2px solid var(--or); border-radius: 16px; padding: 12px 16px; font-size: 22px; line-height: 1.3; text-align: left;
-  display: flex; gap: 10px; align-items: flex-start;
+  display: flex; align-items: flex-start;
 }
 .bulle svg { flex-shrink: 0; margin-top: 2px; }
 .message { font-size: 26px; font-weight: 700; color: var(--potions); }
@@ -219,15 +219,15 @@ button:active { transform: scale(0.97); }
 .continuer { min-height: 108px; font-size: 30px; grid-column: span 2; }
 
 /* Fin de séance */
-.ecran-fin { align-items: center; text-align: center; gap: 18px; }
+.ecran-fin { align-items: center; text-align: center; }
 .ecran-fin h1 { font-size: 50px; line-height: 1.05; color: var(--or); }
 .ecran-fin .score { font-size: 28px; }
-.etoiles { display: flex; align-items: flex-end; gap: 14px; position: relative; }
+.etoiles { display: flex; align-items: flex-end; position: relative; }
 .etoiles .pop { animation: pop 0.5s both; }
 @keyframes pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.gains { display: flex; gap: 12px; position: relative; }
+.gains { display: flex; position: relative; }
 .gains .pastille { font-size: 22px; padding: 10px 20px 10px 12px; background: var(--panneau); }
-.recompense { position: relative; flex-grow: 1; width: 100%; display: flex; align-items: center; gap: 22px; padding: 18px 24px; text-align: left; }
+.recompense { position: relative; flex-grow: 1; width: 100%; display: flex; align-items: center; padding: 18px 24px; text-align: left; }
 .recompense .medaillon { width: 112px; height: 112px; flex-shrink: 0; border-radius: 999px; background: var(--panneau2); display: flex; align-items: center; justify-content: center; }
 .recompense .sur { font-size: 20px; font-weight: 700; color: var(--formules); text-transform: uppercase; letter-spacing: 1.5px; }
 .recompense .titre { font-family: "Cinzel", serif; font-weight: 800; font-size: 32px; line-height: 1.1; }
@@ -237,16 +237,16 @@ button:active { transform: scale(0.97); }
 
 /* Trésors */
 .coffre { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; flex-grow: 1; grid-auto-rows: 1fr; min-height: 0; }
-.tresor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; text-align: center; border-radius: 18px; }
+.tresor { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; text-align: center; border-radius: 18px; }
 .tresor.ouvert { background: var(--parchemin); border: 3px solid var(--bord-or); color: var(--encre); }
 .tresor.ferme { background: var(--panneau); border: 2px dashed var(--bord); color: #B5AEDB; }
 .tresor .nom { font-size: 17px; font-weight: 700; line-height: 1.15; }
 .tresor.ouvert .medaillon { width: 84px; height: 84px; border-radius: 999px; background: var(--panneau2); display: flex; align-items: center; justify-content: center; }
 
 /* Réglages et bilan */
-.liste { display: flex; flex-direction: column; gap: 12px; }
+.liste { display: flex; flex-direction: column; }
 .ligne-reglage {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px;
+  display: flex; align-items: center; justify-content: space-between; min-height: 76px;
   background: var(--panneau); border: 2px solid var(--bord); border-radius: 18px; padding: 0 20px; font-size: 26px; font-weight: 700; width: 100%;
 }
 .interrupteur { width: 84px; height: 44px; border-radius: 999px; background: var(--nuit); border: 2px solid var(--bord); position: relative; flex-shrink: 0; }
@@ -261,8 +261,8 @@ button:active { transform: scale(0.97); }
 .bilan td.n { text-align: right; white-space: nowrap; }
 
 /* Fenêtre de confirmation */
-.voile { position: absolute; inset: 0; background: rgba(10, 8, 24, 0.82); display: flex; align-items: center; justify-content: center; padding: 40px; z-index: 5; }
-.voile .boite { width: 100%; padding: 30px; display: flex; flex-direction: column; gap: 24px; text-align: center; }
+.voile { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(10, 8, 24, 0.82); display: flex; align-items: center; justify-content: center; padding: 40px; z-index: 5; }
+.voile .boite { width: 100%; padding: 30px; display: flex; flex-direction: column; text-align: center; }
 .voile .boite p { font-size: 30px; font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -271,10 +271,10 @@ button:active { transform: scale(0.97); }
 
 /* ------------------------- Écran titre animé ------------------------- */
 .ecran-titre { padding: 0; }
-.t-plein { position: absolute; inset: 0; width: 720px; height: 720px; display: block; }
+.t-plein { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 720px; height: 720px; display: block; }
 .t-plein:active { transform: none; }
-.manette .t-plein:focus-visible, .manette .t-plein.focus { box-shadow: none !important; }
-.t-scene { position: absolute; inset: 0; }
+.manette .t-plein:focus { box-shadow: none !important; }
+.t-scene { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
 .t-scene * { transform-box: fill-box; }
 .t-etoile { opacity: 0.9; animation: t-apparait 0.8s both, t-scintille 2.6s ease-in-out infinite; }
 .t-lune { animation: t-lune 1s 0.2s both; }
@@ -309,8 +309,52 @@ button:active { transform: scale(0.97); }
 }
 
 /* Quand l'explication s'affiche, les mots se resserrent pour lui laisser la place. */
-.revele .toucher { gap: 6px 8px; }
 .revele .mot-choix { min-height: 46px; padding: 2px 10px; }
 .revele .trio .mot-choix { min-height: 56px; }
 .revele .trio .frac { font-size: 20px; }
 .revele .trio .frac span:first-child { border-bottom-width: 3px; }
+
+/* ----------------------------- Espacements -----------------------------
+   Le navigateur de la console est ancien : il ignore « gap » dans les blocs flex
+   (mais pas dans les grilles), « inset » et « :focus-visible ».
+   Ici, tous les écarts des blocs flex passent donc par des marges. */
+.ecran > * + * { margin-top: 20px; }
+.ecran-fin > * + * { margin-top: 18px; }
+.ecran > .decor + * { margin-top: 0; }
+.entete > * + * { margin-left: 12px; }
+.marque > * + * { margin-left: 14px; }
+.pastilles > * + * { margin-left: 10px; }
+.pastille > svg { margin-right: 8px; }
+.carte-matiere > * + * { margin-top: 12px; }
+.carte-matiere > .badge { margin-top: 16px; }
+.maison > * + * { margin-left: 16px; }
+.maison .infos > * + * { margin-top: 8px; }
+.points { display: flex; align-items: center; }
+.points > * + * { margin-left: 10px; }
+.btn-or > svg { margin-right: 10px; }
+.btn-contour > svg { margin-right: 8px; }
+.barre-titre > * + * { margin-left: 14px; }
+.barre-titre .titres > * + * { margin-top: 2px; }
+.choix-theme .n + .d { margin-top: 4px; }
+.bulle > svg { margin-right: 10px; }
+.etoiles > * + * { margin-left: 14px; }
+.gains > * + * { margin-left: 12px; }
+.recompense > * + * { margin-left: 22px; }
+.pile { display: flex; flex-direction: column; }
+.pile > * + * { margin-top: 4px; }
+.pile.large > * + * { margin-top: 6px; }
+.tresor > * + * { margin-top: 4px; }
+.prix { display: flex; align-items: center; }
+.prix > svg { margin-right: 4px; }
+.liste > * + * { margin-top: 12px; }
+.ligne-reglage > span { margin-left: 16px; }
+.voile .boite > * + * { margin-top: 24px; }
+.enonce:not(.a-poser) > * + * { margin-top: 10px; }
+
+/* Mots et étiquettes sur plusieurs lignes : une demi-marge autour de chacun, reprise sur le bloc. */
+.jetons > b { margin: 4px; }
+.jetons > .jetons { margin: -4px; }
+.enonce .toucher:not(.grille) { width: calc(100% + 10px); margin: 4px -5px -6px; }
+.toucher:not(.grille) > .mot-choix { margin: 6px 5px; }
+.enonce.revele .toucher:not(.grille) { width: calc(100% + 8px); margin: 7px -4px -3px; }
+.revele .toucher:not(.grille) > .mot-choix { margin: 3px 4px; }
