@@ -90,7 +90,7 @@
         ${D.blason()}
         <div class="infos">
           <span class="nom">Maison de la Lune</span>
-          <div style="display:flex;align-items:center;gap:10px">
+          <div class="points">
             <div class="jauge"><div style="width:${Math.max(3, (pts / 200) * 100)}%"></div></div>
             <span style="font-size:22px;font-weight:700;white-space:nowrap">${e.points} pts</span>
           </div>
@@ -509,21 +509,21 @@
     let recompense;
     if (b.nouveaux.length) {
       const t = b.nouveaux[b.nouveaux.length - 1];
-      recompense = `<div class="medaillon">${D.tresor(t.id, 76)}</div><div style="display:flex;flex-direction:column;gap:4px">
+      recompense = `<div class="medaillon">${D.tresor(t.id, 76)}</div><div class="pile">
         <span class="sur">Nouveau trésor</span><span class="titre">${esc(t.nom)}</span><span class="sous">Il t'attend dans ton coffre.</span></div>`;
     } else {
       const t = P.prochainTresor();
       recompense = t
-        ? `<div class="medaillon">${D.cadenas(56)}</div><div style="display:flex;flex-direction:column;gap:4px">
+        ? `<div class="medaillon">${D.cadenas(56)}</div><div class="pile">
           <span class="sur">Prochain trésor</span><span class="titre">${esc(t.nom)}</span>
           <span class="sous">Encore ${t.etoiles - P.etat.etoiles} étoile${t.etoiles - P.etat.etoiles > 1 ? "s" : ""} à gagner.</span></div>`
-        : `<div class="medaillon">${D.tresor("couronne", 76)}</div><div style="display:flex;flex-direction:column;gap:4px">
+        : `<div class="medaillon">${D.tresor("couronne", 76)}</div><div class="pile">
           <span class="sur">Coffre complet</span><span class="titre">Tous les trésors !</span><span class="sous">Tu es une grande magicienne.</span></div>`;
     }
     const aRevoir = seance.resultats.filter((r) => !r.premier).length;
     afficher("fin", `
       <svg class="decor" aria-hidden="true" width="720" height="720" viewBox="0 0 720 720"><g fill="#EBC06A"><circle cx="90" cy="60" r="2.4"/><circle cx="150" cy="140" r="1.6"/><circle cx="630" cy="56" r="2"/><circle cx="580" cy="150" r="1.6"/><circle cx="60" cy="300" r="1.8"/><circle cx="670" cy="320" r="2"/></g></svg>
-      <div style="position:relative;display:flex;flex-direction:column;gap:6px">
+      <div class="pile large" style="position:relative">
         <h1>${titre}</h1>
         <p class="score">${b.bonnes} bonne${b.bonnes > 1 ? "s" : ""} réponse${b.bonnes > 1 ? "s" : ""} sur ${b.total}${aRevoir ? ` · ${aRevoir} à revoir bientôt` : ""}</p>
       </div>
@@ -551,7 +551,7 @@
       <div class="coffre">
         ${P.TRESORS.map((t) => e.tresors.includes(t.id)
           ? `<div class="tresor ouvert"><div class="medaillon">${D.tresor(t.id, 60)}</div><span class="nom">${esc(t.nom)}</span></div>`
-          : `<div class="tresor ferme">${D.cadenas(44)}<span class="nom" style="display:flex;align-items:center;gap:4px">${D.etoile(20)}${t.etoiles}</span></div>`
+          : `<div class="tresor ferme">${D.cadenas(44)}<span class="nom prix">${D.etoile(20)}${t.etoiles}</span></div>`
         ).join("")}
       </div>`);
     retourVers = accueil;
